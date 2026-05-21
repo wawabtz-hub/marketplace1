@@ -20,7 +20,7 @@ class PropertyScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Property'),
       ),
       body: propertyAsync.when(

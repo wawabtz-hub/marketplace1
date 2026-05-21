@@ -12,14 +12,14 @@ class _OnboardingJobSeekerScreenState extends ConsumerState<OnboardingJobSeekerS
   final _headlineCtrl = TextEditingController();
   final _skillsCtrl = TextEditingController();
   final _locationCtrl = TextEditingController();
-  String _country = 'KE';
+  String _country = 'MW';
   bool _loading = false;
   @override void dispose() { _headlineCtrl.dispose(); _skillsCtrl.dispose(); _locationCtrl.dispose(); super.dispose(); }
 
   @override Widget build(BuildContext context) {
     final t = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Find Your Next Job'), centerTitle: true),
+      appBar: AppBar(leading: BackButton(), title: const Text('Find Your Next Job'), centerTitle: true),
       body: SafeArea(child: SingleChildScrollView(padding: const EdgeInsets.all(24), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         const Icon(Icons.work, size: 48, color: Colors.orange),
         const SizedBox(height: 16),
@@ -30,11 +30,10 @@ class _OnboardingJobSeekerScreenState extends ConsumerState<OnboardingJobSeekerS
         const SizedBox(height: 12),
         TextField(controller: _skillsCtrl, decoration: const InputDecoration(labelText: 'Skills', hintText: 'Flutter, Python, Marketing...', border: OutlineInputBorder(), prefixIcon: Icon(Icons.psychology))),
         const SizedBox(height: 12),
-        TextField(controller: _locationCtrl, decoration: const InputDecoration(labelText: 'Location', hintText: 'Nairobi', border: OutlineInputBorder(), prefixIcon: Icon(Icons.location_on))),
+        TextField(controller: _locationCtrl, decoration: const InputDecoration(labelText: 'Location', hintText: 'Lilongwe', border: OutlineInputBorder(), prefixIcon: Icon(Icons.location_on))),
         const SizedBox(height: 12),
         DropdownButtonFormField<String>(value: _country, decoration: const InputDecoration(labelText: 'Country', border: OutlineInputBorder()), items: const [
-          DropdownMenuItem(value: 'KE', child: Text('🇰🇪 Kenya')), DropdownMenuItem(value: 'MW', child: Text('🇲🇼 Malawi')),
-          DropdownMenuItem(value: 'UG', child: Text('🇺🇬 Uganda')), DropdownMenuItem(value: 'TZ', child: Text('🇹🇿 Tanzania')),
+          DropdownMenuItem(value: 'MW', child: Text('🇲🇼 Malawi')),
           DropdownMenuItem(value: 'ZA', child: Text('🇿🇦 South Africa')), DropdownMenuItem(value: 'NG', child: Text('🇳🇬 Nigeria')),
         ], onChanged: (v) { if (v != null) setState(() => _country = v); }),
         const SizedBox(height: 24),

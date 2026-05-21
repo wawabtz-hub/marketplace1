@@ -59,7 +59,7 @@ class _AdminSellersScreenState extends ConsumerState<AdminSellersScreen> {
         }).toList();
 
         return Scaffold(
-          appBar: AppBar(
+          appBar: AppBar(leading: BackButton(), 
             title: const Text('Seller Management'),
             actions: [
               IconButton(icon: const Icon(Icons.refresh), onPressed: () => ref.invalidate(adminSellersProvider)),
@@ -117,7 +117,7 @@ class _AdminSellersScreenState extends ConsumerState<AdminSellersScreen> {
     Expanded(child: TextField(decoration: InputDecoration(hintText: 'Search sellers...', prefixIcon: const Icon(Icons.search, size: 20), isDense: true, contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12), border: OutlineInputBorder(borderRadius: BorderRadius.circular(8))), onChanged: (v) => setState(() => _search = v))),
     const SizedBox(width: 12),
     SegmentedButton<String>(segments: const [
-      ButtonSegment(value: 'all', label: Text('All', style: TextStyle(fontSize: 12))),
+      ButtonSegment(value: 'MW', label: Text('All', style: TextStyle(fontSize: 12))),
       ButtonSegment(value: 'verified', label: Text('Verified', style: TextStyle(fontSize: 12))),
       ButtonSegment(value: 'unverified', label: Text('Unverified', style: TextStyle(fontSize: 12))),
       ButtonSegment(value: 'kyc_pending', label: Text('KYC', style: TextStyle(fontSize: 12))),

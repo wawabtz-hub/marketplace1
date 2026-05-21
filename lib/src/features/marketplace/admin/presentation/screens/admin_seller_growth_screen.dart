@@ -27,7 +27,7 @@ class _AdminSellerGrowthScreenState extends ConsumerState<AdminSellerGrowthScree
   @override Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Seller Growth'),
         bottom: TabBar(controller: _tabController, tabs: const [
           Tab(icon: Icon(Icons.auto_awesome), text: 'Tiers'),

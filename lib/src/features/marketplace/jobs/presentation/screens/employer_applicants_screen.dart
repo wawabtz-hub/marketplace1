@@ -20,7 +20,7 @@ class _EmployerApplicantsScreenState extends ConsumerState<EmployerApplicantsScr
     final async = ref.watch(jobApplicationsProvider(widget.jobId));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: Text(widget.jobTitle),
         actions: [IconButton(icon: const Icon(Icons.refresh), onPressed: () => ref.invalidate(jobApplicationsProvider(widget.jobId)))],
       ),

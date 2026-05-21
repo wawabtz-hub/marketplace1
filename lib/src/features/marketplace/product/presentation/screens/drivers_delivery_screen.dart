@@ -14,7 +14,7 @@ class DriversDeliveryScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('drivers-delivery'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Drivers & Delivery'),
       ),
       body: productsAsync.when(

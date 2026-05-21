@@ -6,7 +6,7 @@ class AboutWeAfricaScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('About WeAfrica')),
+      appBar: AppBar(leading: BackButton(), title: const Text('About WeAfrica')),
       body: const Padding(
         padding: EdgeInsets.all(16),
         child: Text(

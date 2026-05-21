@@ -14,7 +14,7 @@ class EducationTrainingScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('education-training'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Education & Training'),
       ),
       body: productsAsync.when(

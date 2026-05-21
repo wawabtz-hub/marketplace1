@@ -20,7 +20,7 @@ class ConstructionScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Construction')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Construction')),
       body: constructionAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Error loading construction: $e')),

@@ -50,7 +50,7 @@ class _PremiumTrustedScreenState extends State<PremiumTrustedScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Premium Trusted')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Premium Trusted')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

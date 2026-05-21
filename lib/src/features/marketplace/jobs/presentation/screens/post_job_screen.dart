@@ -40,7 +40,7 @@ class _PostJobScreenState extends ConsumerState<PostJobScreen> {
     final user = ref.watch(currentUserProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Post a Job')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Post a Job')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -63,14 +63,14 @@ class _PostJobScreenState extends ConsumerState<PostJobScreen> {
             Expanded(
               child: TextField(
                 controller: _salaryCtrl,
-                decoration: InputDecoration(labelText: 'Salary', hintText: 'KES 30,000 - 50,000', border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
+                decoration: InputDecoration(labelText: 'Salary', hintText: 'MWK 30,000 - 50,000', border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: TextField(
                 controller: _locationCtrl,
-                decoration: InputDecoration(labelText: 'Location', hintText: 'Nairobi', border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
+                decoration: InputDecoration(labelText: 'Location', hintText: 'Lilongwe', border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
               ),
             ),
           ]),
@@ -129,7 +129,7 @@ class _PostJobScreenState extends ConsumerState<PostJobScreen> {
         'job_type': _jobType,
         'requirements': _requirementsCtrl.text.trim(),
         'status': 'active',
-        'currency': 'KES',
+        'currency': 'MWK',
       });
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Job posted!'), backgroundColor: Colors.green));

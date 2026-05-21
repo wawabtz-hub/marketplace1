@@ -6,7 +6,7 @@ class ProfilePhotoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile Photo')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Profile Photo')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

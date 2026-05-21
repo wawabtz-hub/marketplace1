@@ -14,7 +14,7 @@ class NgosCommunityScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('ngos-community'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('NGOs & Community'),
       ),
       body: productsAsync.when(

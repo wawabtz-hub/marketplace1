@@ -37,7 +37,7 @@ class CartEntry {
 
   factory CartEntry.fromJson(Map<String, dynamic> json) => CartEntry(
     productId: json['productId'], name: json['name'], image: json['image'] ?? '',
-    price: (json['price'] as num).toDouble(), currency: json['currency'] ?? 'KES',
+    price: (json['price'] as num).toDouble(), currency: json['currency'] ?? 'MWK',
     sellerId: json['sellerId'] ?? '', sellerName: json['sellerName'] ?? '',
     quantity: json['quantity'] ?? 1, maxQuantity: json['maxQuantity'] ?? 10,
   );

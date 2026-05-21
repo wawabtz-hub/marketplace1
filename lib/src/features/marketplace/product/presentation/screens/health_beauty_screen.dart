@@ -14,7 +14,7 @@ class HealthBeautyScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('health-beauty'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Health & Beauty'),
       ),
       body: productsAsync.when(

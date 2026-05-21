@@ -13,7 +13,7 @@ class _OnboardingSellerScreenState extends ConsumerState<OnboardingSellerScreen>
   final _shopCtrl = TextEditingController();
   final _typeCtrl = TextEditingController();
   final _cityCtrl = TextEditingController();
-  String _country = 'KE';
+  String _country = 'MW';
   bool _loading = false;
 
   @override void dispose() { _shopCtrl.dispose(); _typeCtrl.dispose(); _cityCtrl.dispose(); super.dispose(); }
@@ -21,7 +21,7 @@ class _OnboardingSellerScreenState extends ConsumerState<OnboardingSellerScreen>
   @override Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Set Up Your Shop'), centerTitle: true),
+      appBar: AppBar(leading: BackButton(), title: const Text('Set Up Your Shop'), centerTitle: true),
       body: SafeArea(child: SingleChildScrollView(padding: const EdgeInsets.all(24), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Icon(Icons.store, size: 48, color: Colors.green),
         const SizedBox(height: 16),
@@ -35,10 +35,7 @@ class _OnboardingSellerScreenState extends ConsumerState<OnboardingSellerScreen>
         TextField(controller: _cityCtrl, decoration: const InputDecoration(labelText: 'City', hintText: 'Lilongwe', border: OutlineInputBorder(), prefixIcon: Icon(Icons.location_city))),
         const SizedBox(height: 12),
         DropdownButtonFormField<String>(value: _country, decoration: const InputDecoration(labelText: 'Country', border: OutlineInputBorder()), items: const [
-          DropdownMenuItem(value: 'KE', child: Text('🇰🇪 Kenya')),
           DropdownMenuItem(value: 'MW', child: Text('🇲🇼 Malawi')),
-          DropdownMenuItem(value: 'UG', child: Text('🇺🇬 Uganda')),
-          DropdownMenuItem(value: 'TZ', child: Text('🇹🇿 Tanzania')),
           DropdownMenuItem(value: 'ZA', child: Text('🇿🇦 South Africa')),
           DropdownMenuItem(value: 'NG', child: Text('🇳🇬 Nigeria')),
         ], onChanged: (v) { if (v != null) setState(() => _country = v); }),

@@ -14,7 +14,7 @@ class MiningIndustrialScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('mining-industrial'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Mining & Industrial'),
       ),
       body: productsAsync.when(

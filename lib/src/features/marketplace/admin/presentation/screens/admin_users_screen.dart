@@ -53,7 +53,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
       }).toList();
 
       return Scaffold(
-        appBar: AppBar(title: const Text('User Management'), actions: [
+        appBar: AppBar(leading: BackButton(), title: const Text('User Management'), actions: [
           IconButton(icon: const Icon(Icons.refresh), onPressed: () => ref.invalidate(adminUsersProvider(null))),
         ]),
         body: Column(children: [
@@ -89,7 +89,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
     Expanded(child: TextField(decoration: InputDecoration(hintText: 'Search by name or phone...', prefixIcon: const Icon(Icons.search, size: 20), isDense: true, contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12), border: OutlineInputBorder(borderRadius: BorderRadius.circular(8))), onChanged: (v) => setState(() => _search = v))),
     const SizedBox(width: 12),
     SegmentedButton<String>(segments: const [
-      ButtonSegment(value: 'all', label: Text('All', style: TextStyle(fontSize: 11))),
+      ButtonSegment(value: 'MW', label: Text('All', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'admin', label: Text('Admins', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'seller', label: Text('Sellers', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'suspended', label: Text('Suspended', style: TextStyle(fontSize: 11))),

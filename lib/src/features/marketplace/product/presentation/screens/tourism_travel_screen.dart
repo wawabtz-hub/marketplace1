@@ -14,7 +14,7 @@ class TourismTravelScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('tourism-travel'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Tourism & Travel'),
       ),
       body: productsAsync.when(

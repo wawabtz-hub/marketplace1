@@ -20,7 +20,7 @@ class AgricultureScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Agriculture')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Agriculture')),
       body: agricultureAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Error loading agriculture: $e')),

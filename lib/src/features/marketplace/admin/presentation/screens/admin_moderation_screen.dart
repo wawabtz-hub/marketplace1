@@ -38,7 +38,7 @@ class _AdminModerationScreenState extends ConsumerState<AdminModerationScreen> {
       }).toList();
 
       return Scaffold(
-        appBar: AppBar(title: const Text('Moderation Queue'), actions: [
+        appBar: AppBar(leading: BackButton(), title: const Text('Moderation Queue'), actions: [
           IconButton(icon: const Icon(Icons.refresh), onPressed: () => ref.invalidate(adminModQueueProvider(null))),
         ]),
         body: Column(children: [
@@ -68,7 +68,7 @@ class _AdminModerationScreenState extends ConsumerState<AdminModerationScreen> {
     Expanded(child: TextField(decoration: InputDecoration(hintText: 'Search by target ID or type...', prefixIcon: const Icon(Icons.search, size: 20), isDense: true, contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12), border: OutlineInputBorder(borderRadius: BorderRadius.circular(8))), onChanged: (v) => setState(() => _search = v))),
     const SizedBox(width: 12),
     SegmentedButton<String>(segments: const [
-      ButtonSegment(value: 'all', label: Text('All', style: TextStyle(fontSize: 11))),
+      ButtonSegment(value: 'MW', label: Text('All', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'pending', label: Text('Pending', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'approved', label: Text('Approved', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'rejected', label: Text('Rejected', style: TextStyle(fontSize: 11))),

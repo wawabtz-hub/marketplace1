@@ -37,7 +37,7 @@ class _AdminDriversScreenState extends ConsumerState<AdminDriversScreen> {
       }).toList();
 
       return Scaffold(
-        appBar: AppBar(title: const Text('Driver Management'), actions: [
+        appBar: AppBar(leading: BackButton(), title: const Text('Driver Management'), actions: [
           IconButton(icon: const Icon(Icons.refresh), onPressed: () => ref.invalidate(adminDriversProvider(null))),
         ]),
         body: Column(children: [
@@ -71,7 +71,7 @@ class _AdminDriversScreenState extends ConsumerState<AdminDriversScreen> {
     Expanded(child: TextField(decoration: InputDecoration(hintText: 'Search drivers...', prefixIcon: const Icon(Icons.search, size: 20), isDense: true, contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12), border: OutlineInputBorder(borderRadius: BorderRadius.circular(8))), onChanged: (v) => setState(() => _search = v))),
     const SizedBox(width: 12),
     SegmentedButton<String>(segments: const [
-      ButtonSegment(value: 'all', label: Text('All', style: TextStyle(fontSize: 11))),
+      ButtonSegment(value: 'MW', label: Text('All', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'active', label: Text('Active', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'inactive', label: Text('Inactive', style: TextStyle(fontSize: 11))),
     ], selected: {_filter}, onSelectionChanged: (s) => setState(() => _filter = s.first), style: ButtonStyle(visualDensity: VisualDensity.compact)),

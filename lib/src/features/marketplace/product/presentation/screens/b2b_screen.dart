@@ -20,7 +20,7 @@ class B2BScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('B2B')),
+      appBar: AppBar(leading: BackButton(), title: const Text('B2B')),
       body: b2bAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Error loading b2b: $e')),

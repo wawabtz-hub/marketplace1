@@ -39,7 +39,7 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
         }).toList();
 
         return Scaffold(
-          appBar: AppBar(
+          appBar: AppBar(leading: BackButton(), 
             title: const Text('Orders Management'),
             actions: [
               IconButton(icon: const Icon(Icons.file_download), tooltip: 'Export', onPressed: _showExportDialog),
@@ -96,7 +96,7 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
     Expanded(child: TextField(decoration: InputDecoration(hintText: 'Search by order ID or buyer...', prefixIcon: const Icon(Icons.search, size: 20), isDense: true, contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12), border: OutlineInputBorder(borderRadius: BorderRadius.circular(8))), onChanged: (v) => setState(() => _search = v))),
     const SizedBox(width: 12),
     SegmentedButton<String>(segments: const [
-      ButtonSegment(value: 'all', label: Text('All', style: TextStyle(fontSize: 11))),
+      ButtonSegment(value: 'MW', label: Text('All', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'pending', label: Text('Pending', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'processing', label: Text('Processing', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'shipped', label: Text('Shipped', style: TextStyle(fontSize: 11))),
@@ -348,7 +348,7 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
       icon: Icons.file_download, iconColor: Colors.blue,
       children: [
         const Text('Export order data as CSV.'),
-        DropdownButtonFormField<String>(value: 'all', decoration: const InputDecoration(labelText: 'Date Range', border: OutlineInputBorder()), items: const [DropdownMenuItem(value: 'all', child: Text('All Time')), DropdownMenuItem(value: 'today', child: Text('Today')), DropdownMenuItem(value: '7days', child: Text('Last 7 Days')), DropdownMenuItem(value: '30days', child: Text('Last 30 Days'))], onChanged: (_) {}),
+        DropdownButtonFormField<String>(value: 'MW', decoration: const InputDecoration(labelText: 'Date Range', border: OutlineInputBorder()), items: const [DropdownMenuItem(value: 'MW', child: Text('All Time')), DropdownMenuItem(value: 'today', child: Text('Today')), DropdownMenuItem(value: '7days', child: Text('Last 7 Days')), DropdownMenuItem(value: '30days', child: Text('Last 30 Days'))], onChanged: (_) {}),
       ],
       confirmLabel: 'Export CSV',
       onConfirm: () async {

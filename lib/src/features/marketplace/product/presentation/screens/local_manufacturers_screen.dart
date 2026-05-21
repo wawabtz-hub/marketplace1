@@ -14,7 +14,7 @@ class LocalManufacturersScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('local-manufacturers'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Local Manufacturers'),
       ),
       body: productsAsync.when(

@@ -29,7 +29,7 @@ class _AdminPayoutsScreenState extends ConsumerState<AdminPayoutsScreen> {
     final withdrawalsAsync = ref.watch(adminWithdrawalsProvider(null));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: Text(_showWithdrawals ? 'Withdrawal Requests' : 'Seller Payouts'),
         actions: [
           IconButton(icon: Icon(_showWithdrawals ? Icons.account_balance_wallet : Icons.monetization_on), tooltip: _showWithdrawals ? 'Show Payouts' : 'Show Withdrawals', onPressed: () => setState(() => _showWithdrawals = !_showWithdrawals)),
@@ -105,7 +105,7 @@ class _AdminPayoutsScreenState extends ConsumerState<AdminPayoutsScreen> {
     Expanded(child: TextField(decoration: InputDecoration(hintText: 'Search by user...', prefixIcon: const Icon(Icons.search, size: 20), isDense: true, contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12), border: OutlineInputBorder(borderRadius: BorderRadius.circular(8))), onChanged: (v) => setState(() => _search = v))),
     const SizedBox(width: 12),
     SegmentedButton<String>(segments: const [
-      ButtonSegment(value: 'all', label: Text('All', style: TextStyle(fontSize: 11))),
+      ButtonSegment(value: 'MW', label: Text('All', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'pending', label: Text('Pending', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'completed', label: Text('Done', style: TextStyle(fontSize: 11))),
     ], selected: {_filter}, onSelectionChanged: (s) => setState(() => _filter = s.first), style: ButtonStyle(visualDensity: VisualDensity.compact)),

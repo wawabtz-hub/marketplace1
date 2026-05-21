@@ -125,7 +125,7 @@ final createProductProvider = FutureProvider.family<Product, Map<String, dynamic
       name: data['name'] as String,
       description: data['description'] as String,
       price: (data['price'] as num).toDouble(),
-      currency: data['currency'] as String? ?? 'KES',
+      currency: data['currency'] as String? ?? 'MWK',
       imageUrls: (data['imageUrls'] as List<String>),
       categoryId: data['categoryId'] as String,
       categoryName: data['categoryName'] as String,

@@ -55,7 +55,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     final state = ref.watch(sellerProductNotifierProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Add Product')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Add Product')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -72,7 +72,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
           ),
           const SizedBox(height: 16),
           Row(children: [
-            Expanded(flex: 3, child: TextField(controller: _priceCtrl, keyboardType: TextInputType.number, decoration: InputDecoration(labelText: 'Price *', prefixText: 'KES ', border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))), onChanged: (v) => notifier.updateField(SellerProductField.price, v))),
+            Expanded(flex: 3, child: TextField(controller: _priceCtrl, keyboardType: TextInputType.number, decoration: InputDecoration(labelText: 'Price *', prefixText: 'MWK ', border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))), onChanged: (v) => notifier.updateField(SellerProductField.price, v))),
             const SizedBox(width: 12),
             Expanded(flex: 2, child: TextField(controller: _categoryCtrl, decoration: InputDecoration(labelText: 'Category', hintText: 'Electronics', border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))), onChanged: (v) => notifier.updateField(SellerProductField.category, v))),
           ]),
@@ -80,7 +80,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
           Row(children: [
             Expanded(child: TextField(controller: _stockCtrl, keyboardType: TextInputType.number, decoration: InputDecoration(labelText: 'Stock', hintText: '1', border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))), onChanged: (v) => notifier.updateField(SellerProductField.stock, v))),
             const SizedBox(width: 12),
-            Expanded(child: TextField(controller: _locationCtrl, decoration: InputDecoration(labelText: 'Location', hintText: 'Nairobi', border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))), onChanged: (v) => notifier.updateField(SellerProductField.location, v))),
+            Expanded(child: TextField(controller: _locationCtrl, decoration: InputDecoration(labelText: 'Location', hintText: 'Lilongwe', border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))), onChanged: (v) => notifier.updateField(SellerProductField.location, v))),
           ]),
           const SizedBox(height: 24),
           Text('Product Images', style: theme.textTheme.titleSmall),

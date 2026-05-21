@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weafrica_marketplace/src/app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/auth_provider.dart';
@@ -15,7 +16,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final authState = ref.watch(authStateProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Account'), actions: [
+      appBar: AppBar(leading: BackButton(), title: const Text('Account'), actions: [
         IconButton(icon: const Icon(Icons.settings), onPressed: () => context.push('/settings')),
       ]),
       body: authState.when(
@@ -293,7 +294,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   Widget _buildSettingsSection(ThemeData theme) {
     return Column(children: [
       ListTile(leading: const Icon(Icons.language), title: const Text('Language'), subtitle: const Text('English'), trailing: const Icon(Icons.chevron_right, size: 18), dense: true, onTap: () => context.push('/language'), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
-      ListTile(leading: const Icon(Icons.dark_mode), title: const Text('Dark Mode'), trailing: Switch(value: false, onChanged: (_) => setState(() {})), dense: true, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
+      ListTile(leading: const Icon(Icons.dark_mode), title: const Text('Dark Mode'), trailing: Switch(value: ref.watch(themeModeProvider) == ThemeMode.dark, onChanged: (value) => ref.read(themeModeProvider.notifier).state = value ? ThemeMode.dark : ThemeMode.light), dense: true, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
       ListTile(leading: const Icon(Icons.notifications), title: const Text('Notifications'), trailing: const Icon(Icons.chevron_right, size: 18), dense: true, onTap: () => context.push('/notifications'), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
       ListTile(leading: const Icon(Icons.lock), title: const Text('Privacy & Security'), trailing: const Icon(Icons.chevron_right, size: 18), dense: true, onTap: () => context.push('/privacy-security'), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
       ListTile(leading: const Icon(Icons.help), title: const Text('Help & Support'), trailing: const Icon(Icons.chevron_right, size: 18), dense: true, onTap: () => context.push('/help-support'), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),

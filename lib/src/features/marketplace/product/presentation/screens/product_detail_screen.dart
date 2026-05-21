@@ -44,30 +44,59 @@ class _ProductDetailBody extends ConsumerWidget {
 
     return Scaffold(
       bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.10),
+                blurRadius: 18,
+                offset: const Offset(0, -4),
+              ),
+            ],
+          ),
           child: Row(
             children: [
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: () => context.push('/chats'),
+                  onPressed: () => context.push('/chat/${product.id}'),
                   icon: const Icon(Icons.chat_bubble_outline),
-                  label: const Text('Chat Seller'),
+                  label: const Text('Chat'),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    side: const BorderSide(color: Colors.green, width: 1.5),
+                    foregroundColor: Colors.green,
+                  ),
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               Expanded(
-                child: ElevatedButton.icon(
+                child: OutlinedButton.icon(
                   onPressed: () {
-                    ref
-                        .read(cartProvider('guest').notifier)
-                        .addProduct(product);
+                    ref.read(cartProvider('guest').notifier).addProduct(product);
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Added to cart')),
+                      SnackBar(content: Text('\${product.name} added to cart')),
                     );
                   },
-                  icon: const Icon(Icons.shopping_cart),
-                  label: const Text('Add to Cart'),
+                  icon: const Icon(Icons.shopping_cart_outlined),
+                  label: const Text('Cart'),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () => context.push('/checkout'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 15),
+                    textStyle: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  child: const Text('Buy now'),
                 ),
               ),
             ],
@@ -76,10 +105,10 @@ class _ProductDetailBody extends ConsumerWidget {
       ),
       body: CustomScrollView(
         slivers: [
-          SliverAppBar(
+          SliverAppBar(leading: BackButton(), 
             expandedHeight: 320,
             pinned: true,
-            title: const Text('Product Details'),
+            title: Text(product.name, maxLines: 1, overflow: TextOverflow.ellipsis),
             flexibleSpace: FlexibleSpaceBar(
               background: product.imageUrls.isEmpty
                   ? Container(
@@ -154,6 +183,17 @@ class _ProductDetailBody extends ConsumerWidget {
                     ],
                   ),
                   const SizedBox(height: 20),
+
+                  _SecurePaymentCard(price: price),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      _ActionIcon(icon: Icons.favorite_border, label: 'Save'),
+                      _ActionIcon(icon: Icons.share_outlined, label: 'Share'),
+                      _ActionIcon(icon: Icons.flag_outlined, label: 'Report'),
+                    ],
+                  ),
 
                   _InfoCard(
                     title: 'Seller',
@@ -237,11 +277,85 @@ class _ProductDetailBody extends ConsumerWidget {
                       ),
                     ),
 
-                  const SizedBox(height: 80),
+                  _InfoCard(
+                    title: 'Safety tips',
+                    child: const Text(
+                      'Pay securely through WeAfrica where possible. Meet in safe public places and report suspicious sellers.',
+                    ),
+                  ),
+
+                  const SizedBox(height: 90),
                 ],
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+
+class _SecurePaymentCard extends StatelessWidget {
+  const _SecurePaymentCard({required this.price});
+
+  final String price;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 18),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFFE7F7FA),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFBEEAF0)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            children: [
+              Icon(Icons.shopping_cart_checkout, color: Color(0xFF247C91)),
+              SizedBox(width: 8),
+              Text(
+                'Buy safely with PayChangu',
+                style: TextStyle(
+                  color: Color(0xFF247C91),
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text('Item price: $price'),
+          const SizedBox(height: 6),
+          const Text(
+            'Pay with Airtel Money, TNM Mpamba, card, or choose cash on delivery where available.',
+            style: TextStyle(color: Color(0xFF247C91)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ActionIcon extends StatelessWidget {
+  const _ActionIcon({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: () {},
+      child: Column(
+        children: [
+          Icon(icon, color: Colors.black87, size: 30),
+          const SizedBox(height: 4),
+          Text(label, style: const TextStyle(color: Colors.black87)),
         ],
       ),
     );

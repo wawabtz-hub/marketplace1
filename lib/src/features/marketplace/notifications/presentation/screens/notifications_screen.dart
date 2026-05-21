@@ -16,7 +16,7 @@ class NotificationsScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Notifications'),
         actions: [
           if (unreadCount.valueOrNull != null && unreadCount.valueOrNull! > 0)

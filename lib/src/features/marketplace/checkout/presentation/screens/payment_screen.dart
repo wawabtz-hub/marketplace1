@@ -19,7 +19,7 @@ class PaymentScreen extends ConsumerStatefulWidget {
   final String currency;
   final String? sellerId;
 
-  const PaymentScreen({super.key, required this.orderId, required this.amount, this.currency = 'KES', this.sellerId});
+  const PaymentScreen({super.key, required this.orderId, required this.amount, this.currency = 'MWK', this.sellerId});
 
   @override
   ConsumerState<PaymentScreen> createState() => _PaymentScreenState();
@@ -43,7 +43,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
     final theme = Theme.of(context);
     final user = ref.watch(currentUserProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Payment'), leading: _isProcessing ? null : IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/checkout'))),
+      appBar: AppBar(title: const Text('Payment'), leading: _isProcessing ? null : IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.canPop(context) ? context.pop() : context.go('/checkout'))),
       body: SingleChildScrollView(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (_step == PaymentStep.reviewing) _buildReviewStep(theme, user)
         else if (_step == PaymentStep.processing) _buildProcessingStep(theme)
@@ -65,19 +65,25 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
           ])),
       ),
       const SizedBox(height: 16),
-      Text('Mobile Money Payment', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+      Text('Choose payment method', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
       const SizedBox(height: 8),
-      Text('Enter your phone number to receive an STK push', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+      Text('Pay with PayChangu, Airtel Money, TNM Mpamba, card, or cash on delivery.', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+      const SizedBox(height: 12),
+      _paymentOption(Icons.phone_android, 'Airtel Money', 'Pay securely via PayChangu'),
+      _paymentOption(Icons.account_balance_wallet, 'TNM Mpamba', 'Pay securely via PayChangu'),
+      _paymentOption(Icons.credit_card, 'Card Payment', 'Visa / Mastercard via PayChangu'),
+      _paymentOption(Icons.local_shipping, 'Cash on Delivery', 'Pay when your item arrives'),
+      _paymentOption(Icons.storefront, 'Pay on Collection', 'Pay when collecting from seller'),
       const SizedBox(height: 12),
       TextField(controller: _phoneCtrl, keyboardType: TextInputType.phone,
-        decoration: InputDecoration(labelText: 'M-Pesa Phone Number', hintText: '+254 712 345 678', prefixIcon: const Icon(Icons.phone_android), border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)), helperText: user?.phoneNumber.isNotEmpty == true ? 'Using: ${user?.phoneNumber}' : null)),
+        decoration: InputDecoration(labelText: 'Mobile Money Phone Number', hintText: '+265 88 123 4567', prefixIcon: const Icon(Icons.phone_android), border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)), helperText: user?.phoneNumber.isNotEmpty == true ? 'Using: ${user?.phoneNumber}' : null)),
       const SizedBox(height: 24),
       Text('How it works', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
       const SizedBox(height: 8),
       _infoRow('1', 'Enter your mobile money number', theme),
-      _infoRow('2', 'Receive an STK push on your phone', theme),
-      _infoRow('3', 'Enter your PIN to confirm payment', theme),
-      _infoRow('4', 'Order will be confirmed immediately', theme),
+      _infoRow('2', 'Confirm payment through PayChangu', theme),
+      _infoRow('3', 'Use Airtel Money, TNM Mpamba, card, COD, or collection', theme),
+      _infoRow('4', 'Your order will be confirmed after payment', theme),
       const SizedBox(height: 24),
       LoadingButton(isLoading: false, onPressed: () => _processPayment(user?.phoneNumber ?? _phoneCtrl.text.trim()), label: 'Pay ${CurrencyFormatter.format(widget.amount, widget.currency)}', icon: Icons.credit_card),
       if (_error != null) ...[const SizedBox(height: 12),
@@ -88,13 +94,13 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
   Widget _buildProcessingStep(ThemeData theme) {
     return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
       const SizedBox(height: 80), const CircularProgressIndicator(strokeWidth: 3), const SizedBox(height: 24),
-      Text('Processing Payment', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+      Text('Processing PayChangu Payment', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
       const SizedBox(height: 8), Text('Please wait...', style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
       const SizedBox(height: 32),
       Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(children: [
         Icon(Icons.phone_android, size: 48, color: theme.colorScheme.primary), const SizedBox(height: 12),
-        Text('Check your phone', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
-        const SizedBox(height: 4), Text('Enter your PIN to complete the payment', style: theme.textTheme.bodySmall),
+        Text('Check your phone or payment app', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+        const SizedBox(height: 4), Text('Complete Airtel Money, TNM Mpamba, card, COD, or collection confirmation', style: theme.textTheme.bodySmall),
       ]))),
     ]));
   }
@@ -112,7 +118,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
         Text('Transaction: ${_transactionId ?? widget.orderId}', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
       ],
       const SizedBox(height: 32),
-      ElevatedButton(onPressed: () => context.go('/'), child: Text(success ? 'Continue Shopping' : 'Try Again')),
+      ElevatedButton(onPressed: () => Navigator.canPop(context) ? context.pop() : context.go('/checkout'), child: Text(success ? 'Continue Shopping' : 'Try Again')),
       if (success) TextButton(onPressed: () => context.go('/orders'), child: const Text('View My Orders')),
     ]));
   }
@@ -126,7 +132,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
       _transactionId = 'TXN${DateTime.now().millisecondsSinceEpoch}';
       final supabase = SupabaseDatabaseDataSource(dio: Dio());
       await supabase.update('orders', widget.orderId, {'status': 'confirmed', 'payment_status': success ? 'paid' : 'failed', 'transaction_id': _transactionId, 'updated_at': DateTime.now().toIso8601String()});
-      await supabase.insert('payments', {'transaction_id': _transactionId, 'order_id': widget.orderId, 'amount': widget.amount, 'currency': widget.currency, 'phone_number': phoneNumber, 'provider': 'mpesa', 'status': success ? 'successful' : 'failed', 'created_at': DateTime.now().toIso8601String()});
+      await supabase.insert('payments', {'transaction_id': _transactionId, 'order_id': widget.orderId, 'amount': widget.amount, 'currency': widget.currency, 'phone_number': phoneNumber, 'provider': 'paychangu', 'status': success ? 'successful' : 'failed', 'created_at': DateTime.now().toIso8601String()});
       if (success) {
         if (widget.sellerId != null) ref.read(notificationServiceProvider).newOrderReceived(widget.sellerId!, widget.orderId);
         final user = ref.read(currentUserProvider);
@@ -138,6 +144,19 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
     } catch (e) {
       setState(() { _step = PaymentStep.failed; _error = 'Payment processing error: $e'; });
     }
+  }
+
+
+  Widget _paymentOption(IconData icon, String title, String subtitle) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        leading: Icon(icon, color: Colors.green),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.check_circle_outline, color: Colors.green),
+      ),
+    );
   }
 
   Widget _infoRow(String number, String text, ThemeData theme) {

@@ -146,7 +146,7 @@ class _BusinessVerificationScreenState extends State<BusinessVerificationScreen>
         _documentPhoto != null;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Business Verification')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Business Verification')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

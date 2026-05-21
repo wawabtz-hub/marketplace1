@@ -20,7 +20,7 @@ class ElectronicsScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Electronics')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Electronics')),
       body: electronicsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Error loading electronics: $e')),

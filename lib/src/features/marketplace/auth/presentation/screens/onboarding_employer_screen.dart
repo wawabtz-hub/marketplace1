@@ -18,7 +18,7 @@ class _OnboardingEmployerScreenState extends ConsumerState<OnboardingEmployerScr
   @override Widget build(BuildContext context) {
     final t = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Hire Talent'), centerTitle: true),
+      appBar: AppBar(leading: BackButton(), title: const Text('Hire Talent'), centerTitle: true),
       body: SafeArea(child: SingleChildScrollView(padding: const EdgeInsets.all(24), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         const Icon(Icons.business, size: 48, color: Colors.deepPurple),
         const SizedBox(height: 16),

@@ -14,7 +14,7 @@ class SellerDashboardScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Seller Dashboard'),
         actions: [
           IconButton(

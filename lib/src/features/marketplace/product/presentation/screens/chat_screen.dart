@@ -463,7 +463,7 @@ class _ChatListScreenState extends ConsumerState<ChatListScreen> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Messages'),
         actions: [
           IconButton(icon: const Icon(Icons.search), onPressed: () {}),

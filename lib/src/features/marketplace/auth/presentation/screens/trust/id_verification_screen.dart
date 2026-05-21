@@ -152,7 +152,7 @@ class _IdVerificationScreenState extends State<IdVerificationScreen> {
     final canSubmit = _selectedType != null && _documentPhoto != null;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('ID Verification')),
+      appBar: AppBar(leading: BackButton(), title: const Text('ID Verification')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

@@ -17,7 +17,7 @@ class CartScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text('Cart (${cartNotifier.itemCount})')),
+      appBar: AppBar(leading: BackButton(), title: Text('Cart (${cartNotifier.itemCount})')),
       body: cart.isEmpty
           ? Center(
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -25,7 +25,7 @@ class CartScreen extends ConsumerWidget {
                 const SizedBox(height: 16),
                 Text('Your cart is empty', style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                 const SizedBox(height: 24),
-                ElevatedButton(onPressed: () => context.go('/'), child: const Text('Browse Products')),
+                ElevatedButton(onPressed: () => context.pop(), child: const Text('Browse Products')),
               ]),
             )
           : Column(children: [
@@ -90,7 +90,7 @@ class CartScreen extends ConsumerWidget {
                       ]),
                     ),
                     ElevatedButton.icon(
-                      onPressed: () => context.go('/checkout'),
+                      onPressed: () => context.pop(),
                       icon: const Icon(Icons.shopping_cart_checkout),
                       label: const Text('Checkout'),
                       style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16)),

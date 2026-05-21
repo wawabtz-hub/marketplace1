@@ -214,7 +214,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         'email': email,
         'role': 'buyer',
         'country_code': 'KE',
-        'currency_code': 'KES',
+        'currency_code': 'MWK',
         'created_at': DateTime.now().toIso8601String(),
         'last_login_at': DateTime.now().toIso8601String(),
         'is_verified': credential.user!.emailVerified,

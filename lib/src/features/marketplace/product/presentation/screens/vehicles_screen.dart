@@ -20,7 +20,7 @@ class VehiclesScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Vehicles'),
       ),
       body: vehiclesAsync.when(

@@ -29,7 +29,7 @@ class _AdminSocialCommerceScreenState extends ConsumerState<AdminSocialCommerceS
   @override Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Social Commerce'),
         bottom: TabBar(
           controller: _tabController,

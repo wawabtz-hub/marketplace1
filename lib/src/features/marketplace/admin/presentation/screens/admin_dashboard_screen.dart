@@ -136,7 +136,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -441,11 +441,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               value: co,
               decoration: const InputDecoration(labelText: 'Country'),
               items: const [
-                DropdownMenuItem(value: 'KE', child: Text('Kenya')),
                 DropdownMenuItem(value: 'MW', child: Text('Malawi')),
-                DropdownMenuItem(value: 'UG', child: Text('Uganda')),
-                DropdownMenuItem(value: 'TZ', child: Text('Tanzania')),
-              ],
+                ],
               onChanged: (v) { if (v != null) co = v; },
             ),
             const SizedBox(height: 12),

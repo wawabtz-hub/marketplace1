@@ -82,7 +82,7 @@ class SellerProductNotifier extends StateNotifier<SellerProductState> {
         'name': state.name,
         'description': state.description,
         'price': state.price,
-        'currency': 'KES',
+        'currency': 'MWK',
         'image_urls': imageUrls,
         'category_id': state.category.isNotEmpty ? state.category : 'electronics',
         'category_name': state.category,

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'core/constants/app_constants.dart';
 import 'features/marketplace/auth/presentation/providers/auth_provider.dart';
+import 'features/marketplace/admin/presentation/screens/admin_dashboard_screen.dart';
 import 'features/marketplace/auth/presentation/screens/login_screen.dart';
 import 'features/marketplace/auth/presentation/screens/signup_screen.dart';
 import 'features/marketplace/auth/presentation/screens/role_selection_screen.dart';
@@ -96,11 +97,13 @@ final routerProvider = Provider<GoRouter>((ref) {
 
       if (!isAuthenticated) return '/login';
 
-      // Redirect seller-role users to seller dashboard
-      if (user?.role.canSell ?? false) {
-        if (location == '/') return '/seller';
-        return null;
+      // Redirect role-based users from root only.
+      // Admin must be checked before seller because admin canSell is true.
+      if (location == '/') {
+        if (user?.role.isAdmin ?? false) return '/admin';
+        if (user?.role.canSell ?? false) return '/seller';
       }
+
       return null;
     },
     routes: [
@@ -173,6 +176,13 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/onboarding/creator',
         builder: (_, __) => const OnboardingCreatorScreen(),
+      ),
+
+      // ─── Admin ───
+      GoRoute(
+        path: '/admin',
+        name: 'admin',
+        builder: (_, __) => const AdminDashboardScreen(),
       ),
 
       // ─── Buyer home ───

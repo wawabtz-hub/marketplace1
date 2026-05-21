@@ -11,14 +11,14 @@ class OnboardingDriverScreen extends ConsumerStatefulWidget {
 class _OnboardingDriverScreenState extends ConsumerState<OnboardingDriverScreen> {
   final _nameCtrl = TextEditingController();
   String _vehicle = 'motorcycle';
-  String _country = 'KE';
+  String _country = 'MW';
   bool _loading = false;
   @override void dispose() { _nameCtrl.dispose(); super.dispose(); }
 
   @override Widget build(BuildContext context) {
     final t = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Become a Driver'), centerTitle: true),
+      appBar: AppBar(leading: BackButton(), title: const Text('Become a Driver'), centerTitle: true),
       body: SafeArea(child: SingleChildScrollView(padding: const EdgeInsets.all(24), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         const Icon(Icons.local_shipping, size: 48, color: Colors.brown),
         const SizedBox(height: 16),
@@ -36,9 +36,8 @@ class _OnboardingDriverScreenState extends ConsumerState<OnboardingDriverScreen>
         ], onChanged: (v) { if (v != null) setState(() => _vehicle = v); }),
         const SizedBox(height: 12),
         DropdownButtonFormField<String>(value: _country, decoration: const InputDecoration(labelText: 'Country', border: OutlineInputBorder()), items: const [
-          DropdownMenuItem(value: 'KE', child: Text('🇰🇪 Kenya')), DropdownMenuItem(value: 'MW', child: Text('🇲🇼 Malawi')),
-          DropdownMenuItem(value: 'UG', child: Text('🇺🇬 Uganda')), DropdownMenuItem(value: 'TZ', child: Text('🇹🇿 Tanzania')),
-        ], onChanged: (v) { if (v != null) setState(() => _country = v); }),
+          DropdownMenuItem(value: 'MW', child: Text('🇲🇼 Malawi')),
+          ], onChanged: (v) { if (v != null) setState(() => _country = v); }),
         const SizedBox(height: 24),
         FilledButton.icon(onPressed: _loading ? null : () async {
           setState(() => _loading = true);

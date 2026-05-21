@@ -14,7 +14,7 @@ class FreelancersScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('freelancers'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Freelancers'),
       ),
       body: productsAsync.when(

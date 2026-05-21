@@ -51,7 +51,7 @@ class ProductModel {
       name: json['name'] as String,
       description: json['description'] as String? ?? '',
       price: (json['price'] as num).toDouble(),
-      currency: json['currency'] as String? ?? 'KES',
+      currency: json['currency'] as String? ?? 'MWK',
       imageUrls: (json['image_urls'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??

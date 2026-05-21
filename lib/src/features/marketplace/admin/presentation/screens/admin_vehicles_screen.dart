@@ -38,7 +38,7 @@ class _AdminVehiclesScreenState extends ConsumerState<AdminVehiclesScreen> {
       }).toList();
 
       return Scaffold(
-        appBar: AppBar(title: const Text('Vehicle Management'), actions: [
+        appBar: AppBar(leading: BackButton(), title: const Text('Vehicle Management'), actions: [
           IconButton(icon: const Icon(Icons.refresh), onPressed: () => ref.invalidate(adminVehiclesProvider(null))),
         ]),
         body: Column(children: [
@@ -46,7 +46,7 @@ class _AdminVehiclesScreenState extends ConsumerState<AdminVehiclesScreen> {
             Expanded(child: TextField(decoration: InputDecoration(hintText: 'Search vehicles...', prefixIcon: const Icon(Icons.search, size: 20), isDense: true, contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12), border: OutlineInputBorder(borderRadius: BorderRadius.circular(8))), onChanged: (v) => setState(() => _search = v))),
             const SizedBox(width: 12),
             SegmentedButton<String>(segments: const [
-              ButtonSegment(value: 'all', label: Text('All', style: TextStyle(fontSize: 11))),
+              ButtonSegment(value: 'MW', label: Text('All', style: TextStyle(fontSize: 11))),
               ButtonSegment(value: 'pending', label: Text('Pending', style: TextStyle(fontSize: 11))),
               ButtonSegment(value: 'approved', label: Text('Approved', style: TextStyle(fontSize: 11))),
               ButtonSegment(value: 'sold', label: Text('Sold', style: TextStyle(fontSize: 11))),

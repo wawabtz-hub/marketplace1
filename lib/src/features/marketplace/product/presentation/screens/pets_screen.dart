@@ -14,7 +14,7 @@ class PetsScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('pets'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Pets'),
       ),
       body: productsAsync.when(

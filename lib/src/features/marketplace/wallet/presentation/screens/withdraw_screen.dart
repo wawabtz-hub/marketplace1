@@ -73,7 +73,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Withdraw Earnings')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Withdraw Earnings')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

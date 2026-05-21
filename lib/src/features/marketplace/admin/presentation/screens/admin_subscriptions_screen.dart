@@ -42,7 +42,7 @@ class _AdminSubscriptionsScreenState extends ConsumerState<AdminSubscriptionsScr
         final cancelledCount = filtered.where((s) => s['status'] == 'cancelled').length;
 
         return Scaffold(
-          appBar: AppBar(
+          appBar: AppBar(leading: BackButton(), 
             title: const Text('Subscriptions'),
             actions: [
               IconButton(icon: const Icon(Icons.list_alt), tooltip: 'Manage Plans', onPressed: _showPlansDialog),
@@ -115,7 +115,7 @@ class _AdminSubscriptionsScreenState extends ConsumerState<AdminSubscriptionsScr
         const SizedBox(width: 12),
         SegmentedButton<String>(
           segments: const [
-            ButtonSegment(value: 'all', label: Text('All', style: TextStyle(fontSize: 11))),
+            ButtonSegment(value: 'MW', label: Text('All', style: TextStyle(fontSize: 11))),
             ButtonSegment(value: 'active', label: Text('Active', style: TextStyle(fontSize: 11))),
             ButtonSegment(value: 'cancelled', label: Text('Cancelled', style: TextStyle(fontSize: 11))),
           ],

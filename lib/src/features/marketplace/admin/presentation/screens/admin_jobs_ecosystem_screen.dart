@@ -18,7 +18,7 @@ class _AdminJobsEcosystemScreenState extends ConsumerState<AdminJobsEcosystemScr
 
   @override Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Jobs Ecosystem'), bottom: TabBar(controller: _tab, tabs: const [
+      appBar: AppBar(leading: BackButton(), title: const Text('Jobs Ecosystem'), bottom: TabBar(controller: _tab, tabs: const [
         Tab(icon: Icon(Icons.person_search), text: 'Seekers'),
         Tab(icon: Icon(Icons.business), text: 'Employers'),
         Tab(icon: Icon(Icons.assignment), text: 'Applications'),

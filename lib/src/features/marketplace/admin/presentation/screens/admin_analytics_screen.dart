@@ -19,7 +19,7 @@ class _AdminAnalyticsScreenState extends ConsumerState<AdminAnalyticsScreen> {
     final async = ref.watch(adminAnalyticsProvider(null));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Analytics Dashboard'),
         actions: [
           IconButton(icon: const Icon(Icons.file_download), tooltip: 'Export CSV', onPressed: _showExportDialog),
@@ -41,7 +41,7 @@ class _AdminAnalyticsScreenState extends ConsumerState<AdminAnalyticsScreen> {
               child: DropdownButtonFormField<String>(
                 value: _country,
                 decoration: const InputDecoration(labelText: 'Country', contentPadding: EdgeInsets.symmetric(horizontal: 12), isDense: true),
-                items: const [DropdownMenuItem(value: 'all', child: Text('All')), DropdownMenuItem(value: 'KE', child: Text('Kenya')), DropdownMenuItem(value: 'MW', child: Text('Malawi')), DropdownMenuItem(value: 'UG', child: Text('Uganda')), DropdownMenuItem(value: 'TZ', child: Text('Tanzania'))],
+                items: const [DropdownMenuItem(value: 'MW', child: Text('All')), DropdownMenuItem(value: 'MW', child: Text('Malawi')), DropdownMenuItem(value: 'TZ', child: Text('Tanzania'))],
                 onChanged: (v) { if (v != null) setState(() => _country = v); },
               ),
             ),
@@ -209,7 +209,7 @@ class _AdminAnalyticsScreenState extends ConsumerState<AdminAnalyticsScreen> {
       title: 'Export Analytics', icon: Icons.file_download, iconColor: Colors.blue,
       children: [
         const Text('Export analytics data as CSV report.'),
-        DropdownButtonFormField<String>(value: 'all', decoration: const InputDecoration(labelText: 'Country', border: OutlineInputBorder()), items: const [DropdownMenuItem(value: 'all', child: Text('All Countries')), DropdownMenuItem(value: 'KE', child: Text('Kenya')), DropdownMenuItem(value: 'MW', child: Text('Malawi'))], onChanged: (_) {}),
+        DropdownButtonFormField<String>(value: 'MW', decoration: const InputDecoration(labelText: 'Country', border: OutlineInputBorder()), items: const [DropdownMenuItem(value: 'MW', child: Text('Malawi')), DropdownMenuItem(value: 'MW', child: Text('Malawi'))], onChanged: (_) {}),
         const SizedBox(height: 12),
         DropdownButtonFormField<String>(value: 'csv', decoration: const InputDecoration(labelText: 'Format', border: OutlineInputBorder()), items: const [DropdownMenuItem(value: 'csv', child: Text('CSV')), DropdownMenuItem(value: 'pdf', child: Text('PDF'))], onChanged: (_) {}),
       ],

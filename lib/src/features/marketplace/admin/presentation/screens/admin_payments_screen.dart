@@ -45,7 +45,7 @@ class _AdminPaymentsScreenState extends ConsumerState<AdminPaymentsScreen> {
         final completed = filtered.where((p) => p['status'] == 'completed').length;
 
         return Scaffold(
-          appBar: AppBar(
+          appBar: AppBar(leading: BackButton(), 
             title: const Text('Payment Transactions'),
             actions: [
               IconButton(icon: const Icon(Icons.file_download), tooltip: 'Export CSV', onPressed: _showExportDialog),
@@ -112,7 +112,7 @@ class _AdminPaymentsScreenState extends ConsumerState<AdminPaymentsScreen> {
     Expanded(child: TextField(decoration: InputDecoration(hintText: 'Search by transaction ID or phone...', prefixIcon: const Icon(Icons.search, size: 20), isDense: true, contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12), border: OutlineInputBorder(borderRadius: BorderRadius.circular(8))), onChanged: (v) => setState(() => _search = v))),
     const SizedBox(width: 12),
     SegmentedButton<String>(segments: const [
-      ButtonSegment(value: 'all', label: Text('All', style: TextStyle(fontSize: 11))),
+      ButtonSegment(value: 'MW', label: Text('All', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'completed', label: Text('Completed', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'pending', label: Text('Pending', style: TextStyle(fontSize: 11))),
       ButtonSegment(value: 'failed', label: Text('Failed', style: TextStyle(fontSize: 11))),

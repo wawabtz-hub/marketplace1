@@ -39,7 +39,7 @@ class _AdminVerificationsScreenState extends ConsumerState<AdminVerificationsScr
         }).toList();
 
         return Scaffold(
-          appBar: AppBar(
+          appBar: AppBar(leading: BackButton(), 
             title: const Text('Identity Verifications'),
             actions: [
               IconButton(icon: const Icon(Icons.refresh), onPressed: () => ref.invalidate(adminIdentityVerificationsProvider)),
@@ -116,7 +116,7 @@ class _AdminVerificationsScreenState extends ConsumerState<AdminVerificationsScr
       const SizedBox(width: 12),
       SegmentedButton<String>(
         segments: const [
-          ButtonSegment(value: 'all', label: Text('All', style: TextStyle(fontSize: 12))),
+          ButtonSegment(value: 'MW', label: Text('All', style: TextStyle(fontSize: 12))),
           ButtonSegment(value: 'pending', label: Text('Pending', style: TextStyle(fontSize: 12))),
           ButtonSegment(value: 'verified', label: Text('Verified', style: TextStyle(fontSize: 12))),
           ButtonSegment(value: 'rejected', label: Text('Rejected', style: TextStyle(fontSize: 12))),

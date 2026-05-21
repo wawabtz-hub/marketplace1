@@ -32,7 +32,7 @@ class _ReviewsAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppBar(
+    return AppBar(leading: BackButton(), 
       title: const Text('Reviews'),
       bottom: const TabBar(
         tabs: [

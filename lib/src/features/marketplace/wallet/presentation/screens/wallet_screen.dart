@@ -13,7 +13,7 @@ class WalletScreen extends ConsumerWidget {
     final transactionsAsync = ref.watch(walletTransactionsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Wallet')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Wallet')),
       body: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(walletProvider);

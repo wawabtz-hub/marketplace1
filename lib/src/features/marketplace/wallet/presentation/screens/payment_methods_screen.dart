@@ -63,7 +63,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Payment Methods')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Payment Methods')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

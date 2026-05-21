@@ -34,7 +34,7 @@ class _OrdersAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppBar(
+    return AppBar(leading: BackButton(), 
       title: const Text('My Orders'),
       bottom: const TabBar(
         tabs: [

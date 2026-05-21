@@ -15,7 +15,7 @@ class BrowseJobsScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Find Jobs'),
         actions: [
           IconButton(icon: const Icon(Icons.person_outline), onPressed: () => ref.read(authNotifierProvider.notifier).signOut()),

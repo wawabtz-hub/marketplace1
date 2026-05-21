@@ -6,15 +6,15 @@ class WeAfricaTheme {
   WeAfricaTheme._();
 
   // ─── Brand Colors (Modern African Palette) ───
-  static const Color primaryGreen = Color(0xFF0D9488);
-  static const Color primaryGreenDark = Color(0xFF0F766E);
-  static const Color primaryGreenLight = Color(0xFF14B8A6);
-  static const Color accentOrange = Color(0xFFF97316);
+  static const Color primaryGreen = Color(0xFF0B6B57);
+  static const Color primaryGreenDark = Color(0xFF084C3D);
+  static const Color primaryGreenLight = Color(0xFF10B981);
+  static const Color accentOrange = Color(0xFFFF8A00);
   static const Color accentGold = Color(0xFFF59E0B);
-  static const Color surfaceLight = Color(0xFFFAFAF9);
-  static const Color surfaceDark = Color(0xFF0F172A);
+  static const Color surfaceLight = Color(0xFFF7F8F6);
+  static const Color surfaceDark = Color(0xFF0B1215);
   static const Color cardLight = Color(0xFFFFFFFF);
-  static const Color cardDark = Color(0xFF1E293B);
+  static const Color cardDark = Color(0xFF121A1D);
 
   // ─── Gradients ───
   static const LinearGradient primaryGradient = LinearGradient(
@@ -33,7 +33,7 @@ class WeAfricaTheme {
   static List<BoxShadow> get cardShadow => [
         BoxShadow(
           color: Colors.black.withOpacity(0.04),
-          blurRadius: 16,
+          blurRadius: 22,
           offset: const Offset(0, 4),
         ),
       ];
@@ -41,7 +41,7 @@ class WeAfricaTheme {
   static List<BoxShadow> get elevatedShadow => [
         BoxShadow(
           color: Colors.black.withOpacity(0.08),
-          blurRadius: 24,
+          blurRadius: 32,
           offset: const Offset(0, 8),
         ),
       ];
@@ -50,8 +50,8 @@ class WeAfricaTheme {
   static const double radiusXs = 8;
   static const double radiusSm = 12;
   static const double radiusMd = 16;
-  static const double radiusLg = 20;
-  static const double radiusXl = 24;
+  static const double radiusLg = 24;
+  static const double radiusXl = 28;
   static const double radius2xl = 32;
 
   static ThemeData get lightTheme {
@@ -174,7 +174,7 @@ class WeAfricaTheme {
       secondary: accentOrange, onSecondary: Colors.white,
       tertiary: accentGold,
       surface: surfaceDark, onSurface: const Color(0xFFF1F5F9),
-      surfaceContainerHighest: const Color(0xFF1E293B),
+      surfaceContainerHighest: const Color(0xFF121A1D),
       brightness: Brightness.dark,
     );
 
@@ -221,7 +221,7 @@ class WeAfricaTheme {
       ),
 
       inputDecorationTheme: InputDecorationTheme(
-        filled: true, fillColor: const Color(0xFF1E293B),
+        filled: true, fillColor: const Color(0xFF121A1D),
         contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(radiusMd), borderSide: BorderSide.none),
         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(radiusMd), borderSide: BorderSide.none),

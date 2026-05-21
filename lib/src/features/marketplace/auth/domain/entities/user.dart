@@ -46,7 +46,7 @@ class WeAfricaUser extends Equatable {
     this.email,
     this.role = UserRole.buyer,
     this.countryCode = 'KE',
-    this.currencyCode = 'KES',
+    this.currencyCode = 'MWK',
     required this.createdAt,
     this.lastLoginAt,
     this.isVerified = false,
@@ -117,7 +117,7 @@ class WeAfricaUser extends Equatable {
       email: json['email'] as String?,
       role: UserRole.fromString(json['role'] as String? ?? 'buyer'),
       countryCode: json['countryCode'] as String? ?? 'KE',
-      currencyCode: json['currencyCode'] as String? ?? 'KES',
+      currencyCode: json['currencyCode'] as String? ?? 'MWK',
       createdAt: DateTime.parse(json['createdAt'] as String),
       lastLoginAt: json['lastLoginAt'] != null
           ? DateTime.parse(json['lastLoginAt'] as String)

@@ -27,7 +27,7 @@ class _AdminRewardsScreenState extends ConsumerState<AdminRewardsScreen> with Si
   @override Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Rewards System'),
         bottom: TabBar(controller: _tabController, tabs: const [
           Tab(icon: Icon(Icons.monetization_on_outlined), text: 'Coins'),

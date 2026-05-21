@@ -14,7 +14,7 @@ class RepairsTechniciansScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('repairs-technicians'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Repairs & Technicians'),
       ),
       body: productsAsync.when(

@@ -14,7 +14,7 @@ class BabyKidsScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('baby-kids'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Baby & Kids'),
       ),
       body: productsAsync.when(

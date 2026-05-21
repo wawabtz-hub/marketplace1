@@ -18,7 +18,7 @@ class _AdminServicesScreenState extends ConsumerState<AdminServicesScreen> with 
 
   @override Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Services Ecosystem'), bottom: TabBar(controller: _tab, tabs: const [
+      appBar: AppBar(leading: BackButton(), title: const Text('Services Ecosystem'), bottom: TabBar(controller: _tab, tabs: const [
         Tab(icon: Icon(Icons.engineering), text: 'Providers'),
         Tab(icon: Icon(Icons.list_alt), text: 'Listings'),
         Tab(icon: Icon(Icons.book_online), text: 'Bookings'),

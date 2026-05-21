@@ -7,7 +7,7 @@ class SellerEarningsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Seller Earnings')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Seller Earnings')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

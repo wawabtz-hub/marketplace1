@@ -17,7 +17,7 @@ class _MyApplicationsScreenState extends ConsumerState<MyApplicationsScreen> {
     final async = ref.watch(jobApplicationsByUserProvider(user?.uid ?? ''));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('My Applications'), actions: [
+      appBar: AppBar(leading: BackButton(), title: const Text('My Applications'), actions: [
         IconButton(icon: const Icon(Icons.refresh), onPressed: () => ref.invalidate(jobApplicationsByUserProvider(user?.uid ?? ''))),
       ]),
       body: Column(children: [

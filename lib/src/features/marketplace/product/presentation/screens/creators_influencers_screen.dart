@@ -14,7 +14,7 @@ class CreatorsInfluencersScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('creators-influencers'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Creators & Influencers'),
       ),
       body: productsAsync.when(

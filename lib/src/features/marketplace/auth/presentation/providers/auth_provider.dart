@@ -54,7 +54,7 @@ final userCountryProvider = Provider<String>((ref) {
 
 final userCurrencyProvider = Provider<String>((ref) {
   final user = ref.watch(currentUserProvider);
-  return user?.currencyCode ?? 'KES';
+  return user?.currencyCode ?? 'MWK';
 });
 
 enum AuthState { initial, loading, codeSent, authenticated, error }

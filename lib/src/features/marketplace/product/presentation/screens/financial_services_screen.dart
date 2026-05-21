@@ -14,7 +14,7 @@ class FinancialServicesScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('financial-services'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Financial Services'),
       ),
       body: productsAsync.when(

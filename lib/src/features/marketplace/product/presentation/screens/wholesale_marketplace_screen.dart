@@ -14,7 +14,7 @@ class WholesaleMarketplaceScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('wholesale-marketplace'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Wholesale Marketplace'),
       ),
       body: productsAsync.when(

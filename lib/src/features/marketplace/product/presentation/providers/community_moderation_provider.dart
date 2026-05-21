@@ -1,4 +1,7 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../../core/network/supabase_database_datasource.dart';
 
 /// Community moderation state (user flagging)
 class CommunityModerationState {
@@ -33,14 +36,19 @@ class CommunityModerationState {
     );
   }
 
-  int get communityReputation => 
-    helpfulFlags > 0 ? ((helpfulFlags / (helpfulFlags + incorrectFlags)) * 100).round() : 0;
+  int get communityReputation =>
+      helpfulFlags > 0 ? ((helpfulFlags / (helpfulFlags + incorrectFlags)) * 100).round() : 0;
 
   bool get hasTrustedFlaggerBadge => communityReputation >= 90 && helpfulFlags >= 10;
 }
 
 class CommunityModerationNotifier extends StateNotifier<CommunityModerationState> {
-  CommunityModerationNotifier() : super(const CommunityModerationState());
+  CommunityModerationNotifier({
+    SupabaseDatabaseDataSource? database,
+  })  : _database = database ?? SupabaseDatabaseDataSource(dio: Dio()),
+        super(const CommunityModerationState());
+
+  final SupabaseDatabaseDataSource _database;
 
   Future<void> flagProduct({
     required String productId,
@@ -48,34 +56,55 @@ class CommunityModerationNotifier extends StateNotifier<CommunityModerationState
     String? description,
   }) async {
     state = state.copyWith(isSubmitting: true, error: null, clearError: true);
+
+    final report = {
+      'product_id': productId,
+      'reason': reason,
+      'description': description,
+      'status': 'pending',
+      'created_at': DateTime.now().toIso8601String(),
+    };
+
     try {
-      // TODO: Submit to Supabase
-      final flagged = List<Map<String, dynamic>>.from(state.flaggedProducts);
-      flagged.add({
-        'productId': productId,
+      await _database.insert('moderation_queue', {
+        'target_type': 'product',
+        'target_id': productId,
         'reason': reason,
         'description': description,
-        'timestamp': DateTime.now().toIso8601String(),
         'status': 'pending',
+        'created_at': DateTime.now().toIso8601String(),
       });
+
+      final flagged = List<Map<String, dynamic>>.from(state.flaggedProducts)
+        ..add({
+          'productId': productId,
+          'reason': reason,
+          'description': description,
+          'timestamp': report['created_at'],
+          'status': 'pending',
+        });
+
       state = state.copyWith(
         flaggedProducts: flagged,
         helpfulFlags: state.helpfulFlags + 1,
         isSubmitting: false,
       );
     } catch (e) {
-      state = state.copyWith(isSubmitting: false, error: e.toString());
+      state = state.copyWith(
+        isSubmitting: false,
+        error: 'Failed to submit report: $e',
+      );
     }
   }
 
   List<String> getFlagReasons() => const [
-    'fake_scam',
-    'already_sold',
-    'wrong_category',
-    'stock_photo',
-    'prohibited',
-    'spam',
-  ];
+        'fake_scam',
+        'already_sold',
+        'wrong_category',
+        'stock_photo',
+        'prohibited',
+        'spam',
+      ];
 
   String getFlagLabel(String reason) {
     const labels = {

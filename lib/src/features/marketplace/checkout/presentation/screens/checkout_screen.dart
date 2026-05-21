@@ -40,7 +40,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Checkout')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Checkout')),
       body: cart.isEmpty
           ? Center(child: Text('Your cart is empty', style: theme.textTheme.titleMedium))
           : SingleChildScrollView(
@@ -64,7 +64,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                       Row(children: [
                         const Text('Total', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                         const Spacer(),
-                        Text(CurrencyFormatter.format(cartNotifier.totalAmount, 'KES'),
+                        Text(CurrencyFormatter.format(cartNotifier.totalAmount, 'MWK'),
                             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: theme.colorScheme.primary)),
                       ]),
                     ]),
@@ -78,7 +78,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                 const SizedBox(height: 12),
                 TextField(
                   controller: _phoneCtrl, keyboardType: TextInputType.phone,
-                  decoration: InputDecoration(labelText: 'Contact Phone *', hintText: '+254 712 345 678', border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
+                  decoration: InputDecoration(labelText: 'Contact Phone *', hintText: '+265 88 123 4567', border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
                 ),
                 const SizedBox(height: 12),
                 TextField(
@@ -90,7 +90,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                 const SizedBox(height: 8),
                 SegmentedButton<String>(
                   segments: const [
-                    ButtonSegment(value: 'mobile_money', label: Text('M-Pesa / MTN'), icon: Icon(Icons.phone_android)),
+                    ButtonSegment(value: 'mobile_money', label: Text('Airtel Money / TNM Mpamba'), icon: Icon(Icons.phone_android)),
                     ButtonSegment(value: 'cash', label: Text('Cash on Delivery'), icon: Icon(Icons.money)),
                   ],
                   selected: {_paymentMethod},
@@ -135,7 +135,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
         'seller_name': cart.first.sellerName,
         'items': items,
         'total_amount': cart.fold(0.0, (s, e) => s + e.total),
-        'currency': 'KES',
+        'currency': 'MWK',
         'status': 'pending',
         'payment_status': 'unpaid',
         'shipping_address': _addressCtrl.text.trim(),

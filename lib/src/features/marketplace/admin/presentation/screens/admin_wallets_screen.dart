@@ -42,7 +42,7 @@ class _AdminWalletsScreenState extends ConsumerState<AdminWalletsScreen> {
       final totalAvailable = filtered.fold<double>(0, (s, w) => s + ((w['available_balance'] as num?)?.toDouble() ?? 0));
 
       return Scaffold(
-        appBar: AppBar(title: const Text('Seller Wallets'), actions: [
+        appBar: AppBar(leading: BackButton(), title: const Text('Seller Wallets'), actions: [
           IconButton(icon: const Icon(Icons.refresh), onPressed: () => ref.invalidate(adminSellerWalletsProvider)),
         ]),
         body: Column(children: [

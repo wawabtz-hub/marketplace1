@@ -14,7 +14,7 @@ class HomeGardenScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('home-garden'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Home & Garden'),
       ),
       body: productsAsync.when(

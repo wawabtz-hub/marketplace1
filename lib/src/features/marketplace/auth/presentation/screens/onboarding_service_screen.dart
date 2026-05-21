@@ -13,7 +13,7 @@ class _OnboardingServiceScreenState extends ConsumerState<OnboardingServiceScree
   final _nameCtrl = TextEditingController();
   final _locationCtrl = TextEditingController();
   String _serviceType = 'plumber';
-  String _country = 'KE';
+  String _country = 'MW';
   bool _loading = false;
   @override void dispose() { _nameCtrl.dispose(); _locationCtrl.dispose(); super.dispose(); }
 
@@ -22,7 +22,7 @@ class _OnboardingServiceScreenState extends ConsumerState<OnboardingServiceScree
   @override Widget build(BuildContext context) {
     final t = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Offer Your Services'), centerTitle: true),
+      appBar: AppBar(leading: BackButton(), title: const Text('Offer Your Services'), centerTitle: true),
       body: SafeArea(child: SingleChildScrollView(padding: const EdgeInsets.all(24), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         const Icon(Icons.engineering, size: 48, color: Colors.teal),
         const SizedBox(height: 16),
@@ -36,8 +36,7 @@ class _OnboardingServiceScreenState extends ConsumerState<OnboardingServiceScree
         TextField(controller: _locationCtrl, decoration: const InputDecoration(labelText: 'Location', hintText: 'Kampala', border: OutlineInputBorder(), prefixIcon: Icon(Icons.location_on))),
         const SizedBox(height: 12),
         DropdownButtonFormField<String>(value: _country, decoration: const InputDecoration(labelText: 'Country', border: OutlineInputBorder()), items: const [
-          DropdownMenuItem(value: 'KE', child: Text('🇰🇪 Kenya')), DropdownMenuItem(value: 'MW', child: Text('🇲🇼 Malawi')),
-          DropdownMenuItem(value: 'UG', child: Text('🇺🇬 Uganda')), DropdownMenuItem(value: 'TZ', child: Text('🇹🇿 Tanzania')),
+          DropdownMenuItem(value: 'MW', child: Text('🇲🇼 Malawi')),
           DropdownMenuItem(value: 'ZA', child: Text('🇿🇦 South Africa')), DropdownMenuItem(value: 'NG', child: Text('🇳🇬 Nigeria')),
         ], onChanged: (v) { if (v != null) setState(() => _country = v); }),
         const SizedBox(height: 24),

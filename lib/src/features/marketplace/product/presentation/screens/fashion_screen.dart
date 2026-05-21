@@ -20,7 +20,7 @@ class FashionScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Fashion')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Fashion')),
       body: fashionAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Error loading fashion: $e')),

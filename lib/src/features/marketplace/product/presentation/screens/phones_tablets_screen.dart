@@ -14,7 +14,7 @@ class PhonesTabletsScreen extends ConsumerWidget {
         ref.watch(productsByCategoryProvider('phones-tablets'));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(leading: BackButton(), 
         title: const Text('Phones & Tablets'),
       ),
       body: productsAsync.when(

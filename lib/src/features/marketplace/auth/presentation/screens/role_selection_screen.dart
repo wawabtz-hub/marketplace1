@@ -13,14 +13,14 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen> {
   bool _loading = false;
 
   static const _activities = [
-    _ActivityCard('Shop', 'Browse & buy products', Icons.shopping_bag, Colors.blue, '/home'),
+    _ActivityCard('Shop', 'Browse & buy products', Icons.shopping_bag, Colors.blue, '/'),
     _ActivityCard('Sell', 'Start selling products', Icons.store, Colors.green, '/onboarding/seller'),
     _ActivityCard('Hire', 'Post jobs & hire talent', Icons.business, Colors.deepPurple, '/onboarding/employer'),
     _ActivityCard('Find Job', 'Browse & apply for jobs', Icons.work, Colors.orange, '/onboarding/job-seeker'),
     _ActivityCard('Offer Service', 'List your services', Icons.engineering, Colors.teal, '/onboarding/service'),
     _ActivityCard('Drive', 'Deliver with WeAfrica', Icons.local_shipping, Colors.brown, '/onboarding/driver'),
     _ActivityCard('Create Content', 'Sell through videos & live', Icons.videocam, Colors.pink, '/onboarding/creator'),
-    _ActivityCard('Browse All', 'Just look around first', Icons.explore, Colors.grey, '/home'),
+    _ActivityCard('Browse All', 'Just look around first', Icons.explore, Colors.grey, '/'),
   ];
 
   @override Widget build(BuildContext context) {
@@ -74,7 +74,38 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen> {
         case 'Drive': await repo.activateRole('driver'); break;
         case 'Create Content': await repo.activateRole('creator'); break;
       }
-      if (mounted) context.go(activity.route);
+
+      debugPrint('ROLE_SELECTION: selected=${activity.label}, target=${activity.route}');
+      if (!mounted) return;
+
+      await Future.delayed(const Duration(milliseconds: 300));
+
+      ref.invalidate(authStateProvider);
+      ref.invalidate(currentUserProvider);
+      ref.invalidate(userRoleProvider);
+
+      switch (activity.label) {
+        case 'Sell':
+          context.go('/seller');
+          break;
+        case 'Hire':
+          context.go('/onboarding/employer');
+          break;
+        case 'Find Job':
+          context.go('/onboarding/job-seeker');
+          break;
+        case 'Offer Service':
+          context.go('/onboarding/service');
+          break;
+        case 'Drive':
+          context.go('/onboarding/driver');
+          break;
+        case 'Create Content':
+          context.go('/onboarding/creator');
+          break;
+        default:
+          context.go('/');
+      }
     } catch (_) {
       if (mounted) context.go(activity.route);
     }

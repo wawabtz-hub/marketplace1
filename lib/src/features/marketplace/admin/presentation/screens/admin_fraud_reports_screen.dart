@@ -43,7 +43,7 @@ class _AdminFraudReportsScreenState extends ConsumerState<AdminFraudReportsScree
       final critical = filtered.where((f) => f['severity'] == 'critical' && f['status'] != 'resolved').length;
 
       return Scaffold(
-        appBar: AppBar(title: const Text('Fraud Reports'), actions: [
+        appBar: AppBar(leading: BackButton(), title: const Text('Fraud Reports'), actions: [
           IconButton(icon: const Icon(Icons.file_download), tooltip: 'Export', onPressed: _showExportDialog),
           IconButton(icon: const Icon(Icons.refresh), onPressed: () => ref.invalidate(adminFraudReportsProvider)),
         ]),
@@ -83,7 +83,7 @@ class _AdminFraudReportsScreenState extends ConsumerState<AdminFraudReportsScree
     const SizedBox(height: 8),
     SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [
       SegmentedButton<String>(segments: const [
-        ButtonSegment(value: 'all', label: Text('All', style: TextStyle(fontSize: 11))),
+        ButtonSegment(value: 'MW', label: Text('All', style: TextStyle(fontSize: 11))),
         ButtonSegment(value: 'pending', label: Text('Pending', style: TextStyle(fontSize: 11))),
         ButtonSegment(value: 'investigating', label: Text('Investigating', style: TextStyle(fontSize: 11))),
         ButtonSegment(value: 'confirmed', label: Text('Confirmed', style: TextStyle(fontSize: 11))),

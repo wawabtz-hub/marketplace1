@@ -11,7 +11,7 @@ class SavedItemsScreen extends ConsumerWidget {
     final savedAsync = ref.watch(savedItemsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Saved Items')),
+      appBar: AppBar(leading: BackButton(), title: const Text('Saved Items')),
       body: savedAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(child: Text('Failed to load saved items: $error')),

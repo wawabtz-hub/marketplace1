@@ -1,0 +1,112 @@
+import 'package:weafrica_marketplace/src/core/errors/exceptions.dart';
+import 'package:weafrica_marketplace/src/core/network/supabase_database_datasource.dart';
+import '../../domain/entities/payment.dart';
+import '../../domain/repositories/payment_repository.dart';
+import '../datasources/flutterwave_datasource.dart';
+
+class PaymentRepositoryImpl implements PaymentRepository {
+  final FlutterwaveDataSource _flutterwave;
+  final SupabaseDatabaseDataSource _supabase;
+
+  PaymentRepositoryImpl(this._flutterwave, this._supabase);
+
+  static const String _paymentsTable = 'payments';
+  static const String _ordersTable = 'orders';
+
+  @override
+  Future<PaymentResult> initiatePayment(PaymentRequest request) async {
+    try {
+      final response = await _flutterwave.initiateMobileMoneyPayment(
+        phoneNumber: request.phoneNumber,
+        amount: request.amount,
+        currency: request.currency,
+        orderId: request.orderId,
+        customerName: request.customerName ?? 'WeAfrica Customer',
+        customerEmail: request.customerEmail ?? 'customer@weafrica.app',
+      );
+
+      final status = response['status'] as String? ?? 'error';
+      final transactionId = response['data']?['id']?.toString() ?? response['tx_ref']?.toString() ?? '';
+
+      await _supabase.insert(_paymentsTable, {
+        'transaction_id': transactionId,
+        'order_id': request.orderId,
+        'amount': request.amount,
+        'currency': request.currency,
+        'phone_number': request.phoneNumber,
+        'provider': request.provider.name,
+        'status': status,
+        'raw_response': response,
+        'created_at': DateTime.now().toIso8601String(),
+      });
+
+      return PaymentResult(
+        success: status == 'success' || status == 'pending',
+        transactionId: transactionId,
+        status: status == 'success' ? PaymentStatus.success : PaymentStatus.pending,
+        message: response['message'] as String?,
+        rawResponse: response,
+      );
+    } on PaymentException {
+      rethrow;
+    } catch (e) {
+      return PaymentResult(success: false, transactionId: '', status: PaymentStatus.failed, message: e.toString());
+    }
+  }
+
+  @override
+  Future<PaymentResult> checkTransactionStatus(String transactionId) async {
+    if (transactionId.isEmpty) {
+      return const PaymentResult(success: false, transactionId: '', status: PaymentStatus.failed, message: 'Invalid transaction ID');
+    }
+
+    try {
+      final result = await _flutterwave.verifyTransaction(transactionId);
+      await _supabase.update(_paymentsTable, transactionId, {
+        'status': result.status.name,
+        'verified_at': DateTime.now().toIso8601String(),
+      });
+      return result;
+    } catch (e) {
+      try {
+        final row = await _supabase.fetchOne(_paymentsTable, transactionId);
+        if (row != null) {
+          return PaymentResult(
+            success: row['status'] == 'success',
+            transactionId: transactionId,
+            status: row['status'] == 'success' ? PaymentStatus.success
+                : row['status'] == 'failed' ? PaymentStatus.failed
+                : PaymentStatus.pending,
+            message: 'Retrieved from local record',
+          );
+        }
+      } catch (_) {}
+      return PaymentResult(success: false, transactionId: transactionId, status: PaymentStatus.failed, message: e.toString());
+    }
+  }
+
+  @override
+  Future<void> handleCallback(Map<String, dynamic> callbackData) async {
+    final transactionId = callbackData['transaction_id'] as String?;
+    final status = callbackData['status'] as String?;
+
+    if (transactionId != null && status != null) {
+      await _supabase.update(_paymentsTable, transactionId, {
+        'status': status,
+        'callback_data': callbackData,
+        'callback_received_at': DateTime.now().toIso8601String(),
+      });
+
+      if (status == 'successful') {
+        final orderId = callbackData['order_id'] as String?;
+        if (orderId != null) {
+          await _supabase.update(_ordersTable, orderId, {
+            'payment_status': 'paid',
+            'paid_at': DateTime.now().toIso8601String(),
+            'status': 'confirmed',
+          });
+        }
+      }
+    }
+  }
+}

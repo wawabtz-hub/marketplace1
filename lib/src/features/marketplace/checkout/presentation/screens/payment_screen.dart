@@ -1,14 +1,13 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:weafrica_marketplace/src/core/network/supabase_database_datasource.dart';
 import 'package:weafrica_marketplace/src/core/utils/currency_formatter.dart';
 import 'package:weafrica_marketplace/src/features/marketplace/auth/presentation/providers/auth_provider.dart';
 import 'package:weafrica_marketplace/src/features/marketplace/auth/domain/entities/user.dart';
 import 'package:weafrica_marketplace/src/features/marketplace/cart/presentation/providers/cart_provider.dart';
 import 'package:weafrica_marketplace/src/features/marketplace/notifications/presentation/services/notification_service.dart';
+import 'package:weafrica_marketplace/src/features/marketplace/payments/domain/entities/payment.dart';
+import 'package:weafrica_marketplace/src/features/marketplace/payments/presentation/providers/payment_provider.dart';
 import 'package:weafrica_marketplace/src/shared_widgets/loading_button.dart';
 
 enum PaymentStep { reviewing, processing, success, failed }
@@ -124,25 +123,51 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
   }
 
   Future<void> _processPayment(String phoneNumber) async {
-    if (phoneNumber.isEmpty) { setState(() => _error = 'Please enter a valid phone number'); return; }
+    if (phoneNumber.isEmpty) {
+      setState(() => _error = 'Please enter a valid phone number');
+      return;
+    }
     setState(() { _step = PaymentStep.processing; _error = null; });
+
     try {
-      await Future.delayed(const Duration(seconds: 3));
-      const success = true;
-      _transactionId = 'TXN${DateTime.now().millisecondsSinceEpoch}';
-      final supabase = SupabaseDatabaseDataSource(dio: Dio());
-      await supabase.update('orders', widget.orderId, {'status': 'confirmed', 'payment_status': success ? 'paid' : 'failed', 'transaction_id': _transactionId, 'updated_at': DateTime.now().toIso8601String()});
-      await supabase.insert('payments', {'transaction_id': _transactionId, 'order_id': widget.orderId, 'amount': widget.amount, 'currency': widget.currency, 'phone_number': phoneNumber, 'provider': 'paychangu', 'status': success ? 'successful' : 'failed', 'created_at': DateTime.now().toIso8601String()});
-      if (success) {
-        if (widget.sellerId != null) ref.read(notificationServiceProvider).newOrderReceived(widget.sellerId!, widget.orderId);
-        final user = ref.read(currentUserProvider);
-        if (user != null) ref.read(cartProvider(user.uid).notifier).clear();
+      final user = ref.read(currentUserProvider);
+
+      // Use the PayChangu payment provider (stays in-app)
+      final paymentNotifier = ref.read(paymentNotifierProvider.notifier);
+
+      await paymentNotifier.initiatePayment(PaymentRequest(
+        orderId: widget.orderId,
+        amount: widget.amount,
+        currency: widget.currency,
+        phoneNumber: phoneNumber,
+        provider: PaymentProvider.paychangu,
+        description: 'Order #${_shortId(widget.orderId)}',
+        customerName: user?.displayName ?? 'Customer',
+        customerEmail: user?.email,
+      ));
+
+      final result = ref.read(paymentNotifierProvider).result;
+      _transactionId = result?.transactionId ?? '';
+
+      if (result?.success == true) {
+        if (widget.sellerId != null) {
+          ref.read(notificationServiceProvider).newOrderReceived(widget.sellerId!, widget.orderId);
+        }
+        if (user != null) {
+          ref.read(cartProvider(user.uid).notifier).clear();
+        }
         setState(() => _step = PaymentStep.success);
       } else {
-        setState(() { _step = PaymentStep.failed; _error = 'Transaction was declined. Please try again.'; });
+        setState(() {
+          _step = PaymentStep.failed;
+          _error = result?.message ?? 'Payment was not successful. Please try again.';
+        });
       }
     } catch (e) {
-      setState(() { _step = PaymentStep.failed; _error = 'Payment processing error: $e'; });
+      setState(() {
+        _step = PaymentStep.failed;
+        _error = 'Payment processing error: $e';
+      });
     }
   }
 

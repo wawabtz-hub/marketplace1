@@ -3,18 +3,77 @@ import 'package:weafrica_marketplace/src/core/network/supabase_database_datasour
 import '../../domain/entities/payment.dart';
 import '../../domain/repositories/payment_repository.dart';
 import '../datasources/flutterwave_datasource.dart';
+import '../datasources/paychangu_datasource.dart';
 
 class PaymentRepositoryImpl implements PaymentRepository {
   final FlutterwaveDataSource _flutterwave;
+  final PayChanguDataSource _payChangu;
   final SupabaseDatabaseDataSource _supabase;
 
-  PaymentRepositoryImpl(this._flutterwave, this._supabase);
+  PaymentRepositoryImpl(this._flutterwave, this._payChangu, this._supabase);
 
   static const String _paymentsTable = 'payments';
   static const String _ordersTable = 'orders';
 
   @override
   Future<PaymentResult> initiatePayment(PaymentRequest request) async {
+    if (request.provider == PaymentProvider.paychangu) {
+      return _initiatePayChanguPayment(request);
+    }
+    return _initiateFlutterwavePayment(request);
+  }
+
+  Future<PaymentResult> _initiatePayChanguPayment(PaymentRequest request) async {
+    try {
+      final response = await _payChangu.initiateCharge(
+        phoneNumber: request.phoneNumber,
+        amount: request.amount,
+        currency: request.currency,
+        orderId: request.orderId,
+        customerName: request.customerName ?? 'WeAfrica Customer',
+        customerEmail: request.customerEmail ?? 'customer@weafrica.app',
+        paymentMethod: 'mobile-money',
+      );
+
+      final status = response['status'] as String? ?? 'error';
+      final transactionId = response['tx_ref']?.toString() ?? '';
+
+      await _supabase.insert(_paymentsTable, {
+        'transaction_id': transactionId,
+        'order_id': request.orderId,
+        'amount': request.amount,
+        'currency': request.currency,
+        'phone_number': request.phoneNumber,
+        'provider': request.provider.name,
+        'status': status,
+        'raw_response': response,
+        'created_at': DateTime.now().toIso8601String(),
+      });
+
+      return PaymentResult(
+        success: status == 'success' || status == 'pending' || status == 'processing',
+        transactionId: transactionId,
+        status: status == 'success' || status == 'successful'
+            ? PaymentStatus.success
+            : status == 'processing' || status == 'in_progress'
+                ? PaymentStatus.processing
+                : PaymentStatus.pending,
+        message: response['message'] as String?,
+        rawResponse: response,
+      );
+    } on PaymentException {
+      rethrow;
+    } catch (e) {
+      return PaymentResult(
+        success: false,
+        transactionId: '',
+        status: PaymentStatus.failed,
+        message: e.toString(),
+      );
+    }
+  }
+
+  Future<PaymentResult> _initiateFlutterwavePayment(PaymentRequest request) async {
     try {
       final response = await _flutterwave.initiateMobileMoneyPayment(
         phoneNumber: request.phoneNumber,
@@ -61,6 +120,17 @@ class PaymentRepositoryImpl implements PaymentRepository {
     }
 
     try {
+      // Try PayChangu verification first (tx_ref format: WEAFRICA-...)
+      if (transactionId.startsWith('WEAFRICA-')) {
+        final result = await _payChangu.verifyCharge(transactionId);
+        await _supabase.update(_paymentsTable, transactionId, {
+          'status': result.status.name,
+          'verified_at': DateTime.now().toIso8601String(),
+        });
+        return result;
+      }
+
+      // Fallback to Flutterwave
       final result = await _flutterwave.verifyTransaction(transactionId);
       await _supabase.update(_paymentsTable, transactionId, {
         'status': result.status.name,
@@ -74,9 +144,11 @@ class PaymentRepositoryImpl implements PaymentRepository {
           return PaymentResult(
             success: row['status'] == 'success',
             transactionId: transactionId,
-            status: row['status'] == 'success' ? PaymentStatus.success
-                : row['status'] == 'failed' ? PaymentStatus.failed
-                : PaymentStatus.pending,
+            status: row['status'] == 'success'
+                ? PaymentStatus.success
+                : row['status'] == 'failed'
+                    ? PaymentStatus.failed
+                    : PaymentStatus.pending,
             message: 'Retrieved from local record',
           );
         }

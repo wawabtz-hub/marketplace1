@@ -21,7 +21,12 @@ import 'features/marketplace/auth/presentation/screens/trust/profile_photo_scree
 import 'features/marketplace/auth/presentation/screens/settings_pages/privacy_security_screen.dart';
 import 'features/marketplace/auth/presentation/screens/settings_pages/help_support_screen.dart';
 import 'features/marketplace/auth/presentation/screens/settings_pages/about_weafrica_screen.dart';
+import 'features/marketplace/auth/presentation/screens/settings_pages/terms_of_service_screen.dart';
+import 'features/marketplace/auth/presentation/screens/settings_pages/privacy_policy_screen.dart';
+import 'features/marketplace/auth/presentation/screens/settings_pages/delete_account_screen.dart';
 import 'features/marketplace/auth/presentation/screens/settings_pages/location_settings_screen.dart';
+import 'features/marketplace/boost/presentation/screens/boost_screen.dart';
+import 'features/marketplace/boost/domain/entities/boost.dart';
 
 import 'features/marketplace/buyer/presentation/screens/buyer_home_screen.dart';
 import 'features/marketplace/seller/presentation/screens/seller_dashboard.dart';
@@ -85,12 +90,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       final user = authState.valueOrNull;
       final location = state.matchedLocation;
 
-      // Public routes
-      if (location == '/login' ||
-          location == '/signup') {
-        return null;
-      }
-      if (location == '/language') return null;
+      // Public routes (no auth required)
+      const publicRoutes = [
+        '/login',
+        '/signup',
+        '/language',
+        '/terms-of-service',
+        '/privacy-policy',
+        '/delete-account',
+        '/about-weafrica',
+        '/help-support',
+      ];
+      if (publicRoutes.contains(location)) return null;
 
       // Quick sell accessible from anywhere (redirects if not auth, handled by screen)
       if (location == '/seller/quick-sell') return null;
@@ -475,6 +486,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, __) => const AboutWeAfricaScreen(),
       ),
       GoRoute(
+        path: '/terms-of-service',
+        name: 'termsOfService',
+        builder: (_, __) => const TermsOfServiceScreen(),
+      ),
+      GoRoute(
+        path: '/privacy-policy',
+        name: 'privacyPolicy',
+        builder: (_, __) => const PrivacyPolicyScreen(),
+      ),
+      GoRoute(
+        path: '/delete-account',
+        name: 'deleteAccount',
+        builder: (_, __) => const DeleteAccountScreen(),
+      ),
+      GoRoute(
         path: '/location-settings',
         name: 'locationSettings',
         builder: (_, __) => const LocationSettingsScreen(),
@@ -521,6 +547,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/premium-trusted',
         name: 'premiumTrusted',
         builder: (_, __) => const PremiumTrustedScreen(),
+      ),
+      GoRoute(
+        path: '/boost/:type/:id/:name',
+        name: 'boost',
+        builder: (context, state) => BoostScreen(
+          targetType: BoostTargetType.values.firstWhere(
+            (e) => e.name == state.pathParameters['type'],
+            orElse: () => BoostTargetType.product,
+          ),
+          targetId: state.pathParameters['id'] ?? '',
+          targetName: state.pathParameters['name'] ?? '',
+        ),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

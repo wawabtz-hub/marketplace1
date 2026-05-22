@@ -1,11 +1,13 @@
 /// Payment providers supported
 enum PaymentProvider {
+  paychangu,
   flutterwave,
   mpesaDirect,
   mtnDirect,
   paystack;
 
   String get displayName => switch (this) {
+        PaymentProvider.paychangu => 'PayChangu',
         PaymentProvider.flutterwave => 'Flutterwave',
         PaymentProvider.mpesaDirect => 'M-Pesa',
         PaymentProvider.mtnDirect => 'MTN Mobile Money',
@@ -32,7 +34,7 @@ class PaymentRequest {
     required this.amount,
     required this.currency,
     required this.phoneNumber,
-    this.provider = PaymentProvider.flutterwave,
+    this.provider = PaymentProvider.paychangu,
     required this.description,
     this.customerName,
     this.customerEmail,

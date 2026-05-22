@@ -31,10 +31,16 @@ class SettingsScreen extends ConsumerWidget {
           _tile(context, Icons.add_business_outlined, 'Create / Post Job', 'Post a new job vacancy', () => context.push('/employer/post-job')),
 
           const SizedBox(height: 16),
+          _sectionTitle(theme, 'Legal & Privacy'),
+          _tile(context, Icons.description_outlined, 'Terms of Service', 'Legal terms and conditions', () => context.push('/terms-of-service')),
+          _tile(context, Icons.privacy_tip_outlined, 'Privacy Policy', 'How we handle your data', () => context.push('/privacy-policy')),
+          _tile(context, Icons.delete_forever, 'Delete Account', 'Permanently delete your data', () => context.push('/delete-account')),
+
+          const SizedBox(height: 16),
           _sectionTitle(theme, 'Support'),
           _tile(context, Icons.help_outline, 'Help & Support', 'Get help using WeAfrica', () => context.push('/help-support')),
           _tile(context, Icons.report_outlined, 'Report a Problem', 'Fraud, unsafe sellers or app issues', () => context.push('/help-support')),
-          _tile(context, Icons.info_outline, 'About WeAfrica', 'Version, terms and privacy policy', () => context.push('/about-weafrica')),
+          _tile(context, Icons.info_outline, 'About WeAfrica', 'Version and app info', () => context.push('/about-weafrica')),
 
           const SizedBox(height: 24),
           OutlinedButton.icon(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:weafrica_marketplace/src/features/marketplace/auth/domain/entities/user.dart';
+import 'package:weafrica_marketplace/src/shared_widgets/listing_recommendation_bar.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../domain/entities/job.dart';
 import '../providers/job_provider.dart';
@@ -26,11 +27,22 @@ class BrowseJobsScreen extends ConsumerWidget {
           if (jobs.isEmpty) {
             return const Center(child: Text('No jobs available yet'));
           }
-          return ListView.separated(
-            padding: const EdgeInsets.all(16),
-            itemCount: jobs.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 12),
-            itemBuilder: (context, index) => _buildJobCard(context, jobs[index], theme, ref, user),
+          return Column(
+            children: [
+              const ListingRecommendationBar(
+                categoryLabel: 'Jobs',
+                targetType: 'job',
+                seeAllRoute: '/jobs',
+              ),
+              Expanded(
+                child: ListView.separated(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: jobs.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  itemBuilder: (context, index) => _buildJobCard(context, jobs[index], theme, ref, user),
+                ),
+              ),
+            ],
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),

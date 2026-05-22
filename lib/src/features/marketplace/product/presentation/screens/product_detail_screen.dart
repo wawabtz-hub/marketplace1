@@ -2,7 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../cart/presentation/providers/cart_provider.dart';
+import '../../../recommendations/presentation/providers/recommendation_provider.dart';
+import '../../../recommendations/domain/entities/user_activity.dart';
+import 'package:weafrica_marketplace/src/shared_widgets/recommendation_section.dart';
+import '../../../recommendations/domain/entities/interest_profile.dart';
 import '../../domain/entities/product.dart';
 import '../providers/product_provider.dart';
 
@@ -24,6 +29,18 @@ class ProductDetailScreen extends ConsumerWidget {
           if (product == null) {
             return const Center(child: Text('Product not found'));
           }
+
+          // Track view activity
+          Future.microtask(() {
+            final user = ref.read(currentUserProvider);
+            final userId = user?.uid ?? 'anonymous';
+            ref.read(recommendationProvider.notifier).track(
+              userId: userId,
+              activityType: ActivityType.view,
+              targetType: TargetType.product,
+              targetId: product.id,
+            );
+          });
 
           return _ProductDetailBody(product: product);
         },
@@ -282,6 +299,15 @@ class _ProductDetailBody extends ConsumerWidget {
                     child: const Text(
                       'Pay securely through WeAfrica where possible. Meet in safe public places and report suspicious sellers.',
                     ),
+                  ),
+
+                  // ── Recommendation Section ──
+                  RecommendationSectionWidget(
+                    targetId: product.id,
+                    targetType: 'product',
+                    section: RecommendationSection.listingDetail,
+                    label: 'You might also like',
+                    seeAllRoute: '/electronics',
                   ),
 
                   const SizedBox(height: 90),

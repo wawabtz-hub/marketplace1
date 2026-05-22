@@ -32,6 +32,11 @@ class ApiConstants {
   static const String flutterwaveVerify = '/transactions/verify';
   static const String flutterwaveTransfer = '/transfers';
 
+  // PayChangu (Malawi & Zambia mobile money)
+  static const String paychanguBaseUrl = 'https://api.paychangu.com';
+  static const String paychanguCharge = '/payment';
+  static const String paychanguVerify = '/payment';
+
   // M-Pesa
   static const String mpesaStkPush = '/mpesa/stkpush/v1/processrequest';
   static const String mpesaQuery = '/mpesa/stkpushquery/v1/query';

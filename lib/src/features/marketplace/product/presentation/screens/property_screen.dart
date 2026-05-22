@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:weafrica_marketplace/src/shared_widgets/listing_recommendation_bar.dart';
 import '../providers/product_provider.dart';
 
 class PropertyScreen extends ConsumerWidget {
@@ -20,140 +21,104 @@ class PropertyScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(leading: BackButton(), 
+      appBar: AppBar(leading: const BackButton(),
         title: const Text('Property'),
       ),
       body: propertyAsync.when(
         loading: () =>
             const Center(child: CircularProgressIndicator()),
-
         error: (e, _) =>
             Center(child: Text('Error loading properties: $e')),
-
         data: (properties) {
           if (properties.isEmpty) {
-            return const Center(
-              child: Text('No properties available'),
-            );
+            return const Center(child: Text('No properties available'));
           }
-
-          return GridView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: properties.length,
-            gridDelegate:
-                const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
-              childAspectRatio: 0.88,
-            ),
-            itemBuilder: (context, index) {
-              final property = properties[index];
-
-              return InkWell(
-                borderRadius: BorderRadius.circular(16),
-                onTap: () =>
-                    context.push('/product/${property.id}'),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
-                        blurRadius: 10,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
+          return Column(
+            children: [
+              const ListingRecommendationBar(
+                categoryLabel: 'Property',
+                targetType: 'property',
+                seeAllRoute: '/property',
+              ),
+              Expanded(
+                child: GridView.builder(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: properties.length,
+                  gridDelegate:
+                      const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10,
+                    childAspectRatio: 0.88,
                   ),
-                  child: Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(
-                        height: 140,
-                        width: double.infinity,
-                        child: ClipRRect(
-                          borderRadius:
-                              const BorderRadius.vertical(
-                            top: Radius.circular(16),
-                          ),
-                          child: property.imageUrls.isNotEmpty
-                              ? Image.network(
-                                  property.imageUrls.first,
-                                  fit: BoxFit.cover,
-                                )
-                              : Container(
-                                  color: Colors.grey.shade200,
-                                  child: const Center(
-                                    child: Icon(
-                                      Icons.home_work,
-                                      size: 50,
-                                    ),
-                                  ),
-                                ),
+                  itemBuilder: (context, index) {
+                    final property = properties[index];
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () => context.push('/product/${property.id}'),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.05),
+                              blurRadius: 10,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
                         ),
-                      ),
-
-                      Padding(
-                        padding: const EdgeInsets.all(10),
                         child: Column(
-                          crossAxisAlignment:
-                              CrossAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              property.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 13,
+                            SizedBox(
+                              height: 140,
+                              width: double.infinity,
+                              child: ClipRRect(
+                                borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                                child: property.imageUrls.isNotEmpty
+                                    ? Image.network(property.imageUrls.first, fit: BoxFit.cover)
+                                    : Container(
+                                        color: Colors.grey.shade200,
+                                        child: const Center(child: Icon(Icons.home_work, size: 50)),
+                                      ),
                               ),
                             ),
-
-                            const SizedBox(height: 6),
-
-                            Text(
-                              '${property.currency} ${property.price.toStringAsFixed(0)}',
-                              style: const TextStyle(
-                                color: Colors.green,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
-                              ),
-                            ),
-
-                            const SizedBox(height: 6),
-
-                            Row(
-                              children: [
-                                const Icon(
-                                  Icons.location_on,
-                                  size: 14,
-                                  color: Colors.grey,
-                                ),
-                                const SizedBox(width: 4),
-                                Expanded(
-                                  child: Text(
-                                    property.location ?? 'Unknown',
-                                    maxLines: 1,
-                                    overflow:
-                                        TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.grey,
-                                    ),
+                            Padding(
+                              padding: const EdgeInsets.all(10),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(property.name, maxLines: 1, overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    '${property.currency} ${property.price.toStringAsFixed(0)}',
+                                    style: const TextStyle(color: Colors.green, fontWeight: FontWeight.bold, fontSize: 14),
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(height: 6),
+                                  Row(
+                                    children: [
+                                      const Icon(Icons.location_on, size: 14, color: Colors.grey),
+                                      const SizedBox(width: 4),
+                                      Expanded(
+                                        child: Text(property.location ?? 'Unknown', maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
+                    );
+                  },
                 ),
-              );
-            },
+              ),
+            ],
           );
         },
       ),

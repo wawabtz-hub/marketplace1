@@ -1,10 +1,13 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../../cart/presentation/providers/cart_provider.dart';
 import '../../../product/domain/entities/product.dart';
 import '../../../product/presentation/providers/nearby_feed_provider.dart';
-import '../../../auth/presentation/providers/auth_provider.dart';
-import 'package:go_router/go_router.dart';
+import '../../../recommendations/presentation/providers/recommendation_provider.dart';
 
 class BuyerHomeScreen extends ConsumerStatefulWidget {
   const BuyerHomeScreen({super.key});
@@ -14,13 +17,38 @@ class BuyerHomeScreen extends ConsumerStatefulWidget {
 }
 
 class _BuyerHomeScreenState extends ConsumerState<BuyerHomeScreen> {
+  final ScrollController _featuredCtrl = ScrollController();
+  Timer? _featuredTimer;
+
   @override
   void initState() {
     super.initState();
 
     Future.microtask(() {
       ref.read(nearbyFeedNotifierProvider.notifier).loadRealData(ref, 'MW');
+      ref.read(recommendationProvider.notifier).loadTrending();
     });
+
+    _featuredTimer = Timer.periodic(const Duration(seconds: 3), (_) {
+      if (!_featuredCtrl.hasClients) return;
+
+      final max = _featuredCtrl.position.maxScrollExtent;
+      final current = _featuredCtrl.offset;
+      final next = current + 140;
+
+      _featuredCtrl.animateTo(
+        next >= max ? 0 : next,
+        duration: const Duration(milliseconds: 650),
+        curve: Curves.easeInOut,
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _featuredTimer?.cancel();
+    _featuredCtrl.dispose();
+    super.dispose();
   }
 
 
@@ -42,7 +70,23 @@ class _BuyerHomeScreenState extends ConsumerState<BuyerHomeScreen> {
             SliverToBoxAdapter(child: _sectionTitle(context, 'Featured ads', 'See all', '/electronics')),
             SliverToBoxAdapter(child: _featuredAds()),
             SliverToBoxAdapter(child: _divider()),
+            SliverToBoxAdapter(child: _sectionTitle(context, 'Trending categories', 'All categories', '/categories')),
+            SliverToBoxAdapter(child: _categoryGrid(context)),
+            SliverToBoxAdapter(child: _divider()),
+            SliverToBoxAdapter(child: _sectionTitle(context, 'Available online', 'See all', '/electronics')),
+            SliverToBoxAdapter(child: _availableOnline()),
+            SliverToBoxAdapter(child: _divider()),
+            SliverToBoxAdapter(child: _sectionTitle(context, 'Popular searches', '', '')),
+            SliverToBoxAdapter(child: _popularSearches()),
+            SliverToBoxAdapter(child: _divider()),
+            SliverToBoxAdapter(child: _sectionTitle(context, 'Car parts, auto spares & accessories', 'Shop all', '/vehicles/auto-parts')),
+            SliverToBoxAdapter(child: _autoPartsSection()),
+            SliverToBoxAdapter(child: _divider()),
+            SliverToBoxAdapter(child: _sectionTitle(context, 'Jobs', 'Browse all', '/jobs')),
+            SliverToBoxAdapter(child: _jobsSection()),
+            SliverToBoxAdapter(child: _divider()),
             SliverToBoxAdapter(child: _trustBanner()),
+            SliverToBoxAdapter(child: _recommendationBar()),
             SliverToBoxAdapter(child: _sectionTitle(context, 'Latest ads near you', 'Shop all', '/vehicles')),
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -190,6 +234,7 @@ class _BuyerHomeScreenState extends ConsumerState<BuyerHomeScreen> {
     return SizedBox(
       height: 48,
       child: ListView.separated(
+        controller: _featuredCtrl,
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         itemCount: items.length,
@@ -333,6 +378,150 @@ class _BuyerHomeScreenState extends ConsumerState<BuyerHomeScreen> {
     );
   }
 
+  Widget _availableOnline() {
+    return SizedBox(
+      height: 100,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        itemCount: 5,
+        separatorBuilder: (_, __) => const SizedBox(width: 12),
+        itemBuilder: (_, i) => Container(
+          width: 80,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0xFFE2E2E2)),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CircleAvatar(
+                radius: 20,
+                backgroundColor: green.withOpacity(.15),
+                child: Icon(
+                  [Icons.person, Icons.store, Icons.build, Icons.local_shipping, Icons.handyman][i],
+                  color: green,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                ['Seller 1', 'Shop 2', 'Service 3', 'Delivery 4', 'Repair 5'][i],
+                style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _popularSearches() {
+    final items = [
+      ('Toyota', Icons.directions_car),
+      ('iPhone', Icons.phone_iphone),
+      ('Shoes', Icons.checkroom),
+      ('Laptop', Icons.computer),
+      ('House', Icons.home),
+      ('Job', Icons.work),
+      ('Fridge', Icons.kitchen),
+      ('Sofa', Icons.chair),
+    ];
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: items.map((item) => ActionChip(
+          avatar: Icon(item.$2, size: 18),
+          label: Text(item.$1),
+          onPressed: () => context.push('/electronics'),
+        )).toList(),
+      ),
+    );
+  }
+
+  Widget _autoPartsSection() {
+    final parts = [
+      ('Tyres & Wheels', Icons.tire_repair),
+      ('Engine Parts', Icons.engineering),
+      ('Body Parts', Icons.car_repair),
+      ('Accessories', Icons.auto_awesome),
+    ];
+    return SizedBox(
+      height: 110,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        itemCount: parts.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 12),
+        itemBuilder: (_, i) => Container(
+          width: 140,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0xFFE2E2E2)),
+          ),
+          child: InkWell(
+            onTap: () => context.push('/vehicles/auto-parts'),
+            borderRadius: BorderRadius.circular(12),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(parts[i].$2, color: green, size: 36),
+                const SizedBox(height: 8),
+                Text(parts[i].$1, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _jobsSection() {
+    final jobs = [
+      ('Driver', Icons.local_shipping),
+      ('Security Guard', Icons.security),
+      ('Cleaner', Icons.cleaning_services),
+      ('Cook', Icons.restaurant),
+      ('Sales Rep', Icons.trending_up),
+    ];
+    return SizedBox(
+      height: 110,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        itemCount: jobs.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 12),
+        itemBuilder: (_, i) => Container(
+          width: 150,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0xFFE2E2E2)),
+          ),
+          child: InkWell(
+            onTap: () => context.push('/jobs'),
+            borderRadius: BorderRadius.circular(12),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(jobs[i].$2, color: green, size: 32),
+                const SizedBox(height: 8),
+                Text(jobs[i].$1, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _trustBanner() {
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 6, 16, 26),
@@ -376,11 +565,12 @@ class _BuyerHomeScreenState extends ConsumerState<BuyerHomeScreen> {
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Stack(
             children: [
               Container(
-                height: 68,
+                height: 52,
                 color: const Color(0xFFD7EAD2),
                 child: Center(
                   child: Icon(
@@ -391,82 +581,152 @@ class _BuyerHomeScreenState extends ConsumerState<BuyerHomeScreen> {
                             : product.categoryName.toLowerCase().contains('fashion')
                                 ? Icons.checkroom
                                 : Icons.shopping_bag,
-                    size: 52,
+                    size: 42,
                     color: Colors.white,
                   ),
                 ),
               ),
               Positioned(
-                right: 8,
-                top: 8,
+                right: 4,
+                top: 4,
                 child: CircleAvatar(
+                  radius: 14,
                   backgroundColor: Colors.white.withOpacity(.9),
-                  child: const Icon(Icons.shopping_cart_outlined, color: Color(0xFF444444)),
+                  child: const Icon(Icons.shopping_cart_outlined, color: Color(0xFF444444), size: 16),
                 ),
               ),
             ],
           ),
           Padding(
-            padding: const EdgeInsets.all(4),
+            padding: const EdgeInsets.fromLTRB(6, 2, 6, 0),
             child: Text(product.price.toStringAsFixed(0), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Text(product.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: Text(product.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
           ),
+          const SizedBox(height: 2),
           Padding(
-            padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
-            child: Wrap(
-              spacing: 6,
-              children: const [
-                _MiniBadge(icon: Icons.verified_user, text: 'VERIFIED'),
-                _MiniBadge(icon: Icons.lock, text: 'Pay Securely'),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
-            child: Wrap(
-              spacing: 6,
-              children: const [
-                _MiniBadge(icon: Icons.verified_user, text: 'VERIFIED'),
-                _MiniBadge(icon: Icons.lock, text: 'Pay Securely'),
-              ],
-            ),
-          ),
-          const Spacer(),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
-            child: SizedBox(
-              width: double.infinity,
-              height: 26,
-              child: ElevatedButton.icon(
-                onPressed: () => context.push('/chat/\${product.id}'),
-                icon: const Icon(Icons.chat_bubble_outline, size: 16),
-                label: const Text('Contact'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: green,
-                  foregroundColor: Colors.white,
-                  textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
-                  padding: EdgeInsets.zero,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                ),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(4),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Row(
               children: [
-                const Icon(Icons.location_on_outlined, size: 18),
+                Expanded(
+                  child: SizedBox(
+                    height: 22,
+                    child: ElevatedButton.icon(
+                      onPressed: () => context.push('/chat/${product.id}'),
+                      icon: const Icon(Icons.chat_bubble_outline, size: 12),
+                      label: const Text('Chat', style: TextStyle(fontSize: 10)),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: green,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                      ),
+                    ),
+                  ),
+                ),
                 const SizedBox(width: 4),
-                Text(product.location ?? 'Malawi', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+                SizedBox(
+                  width: 32,
+                  height: 22,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      final user = ref.read(currentUserProvider);
+                      if (user != null) {
+                        ref.read(cartProvider(user.uid).notifier).addProduct(product);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('${product.name} added to cart'),
+                            duration: const Duration(seconds: 1),
+                            behavior: SnackBarBehavior.floating,
+                          ),
+                        );
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: green,
+                      foregroundColor: Colors.white,
+                      padding: EdgeInsets.zero,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                    ),
+                    child: const Icon(Icons.add_shopping_cart, size: 14),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(6, 2, 6, 4),
+            child: Row(
+              children: [
+                const Icon(Icons.location_on_outlined, size: 12),
+                const SizedBox(width: 2),
+                Expanded(
+                  child: Text(product.location ?? 'Malawi', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600)),
+                ),
               ],
             ),
           ),
         ],
       ),
       ),
+    );
+  }
+
+  /// Intelligent recommendation bar powered by the recommendation engine.
+  /// Shows "Recommended for you" or "Trending near you" based on user activity.
+  Widget _recommendationBar() {
+    final recState = ref.watch(recommendationProvider);
+
+    if (recState.isLoading) {
+      return const Padding(
+        padding: EdgeInsets.all(22),
+        child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+      );
+    }
+
+    final products = recState.recommendedForYou.isNotEmpty
+        ? recState.recommendedForYou
+        : recState.trendingProducts;
+
+    if (products.isEmpty) return const SizedBox.shrink();
+
+    final isPersonalized = recState.recommendedForYou.isNotEmpty;
+    final label = isPersonalized ? 'Recommended for you' : 'Trending near you';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 14),
+          child: Row(
+            children: [
+              Icon(isPersonalized ? Icons.auto_awesome : Icons.trending_up, color: green, size: 22),
+              const SizedBox(width: 8),
+              Text(label, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+              const Spacer(),
+              TextButton(
+                onPressed: () => context.push('/electronics'),
+                child: const Text('See all', style: TextStyle(color: Color(0xFF59C52F))),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: 165,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            itemCount: products.length.clamp(0, 10),
+            separatorBuilder: (_, __) => const SizedBox(width: 10),
+            itemBuilder: (_, i) {
+              return SizedBox(width: 140, child: _productCard(products[i]));
+            },
+          ),
+        ),
+        const SizedBox(height: 8),
+      ],
     );
   }
 
